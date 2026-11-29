@@ -132,6 +132,45 @@ const translations = {
 };
 let currentLanguage='ar';
 try{if(localStorage.getItem('quran-language')==='en')currentLanguage='en'}catch(e){}
+// Display Arabic reciter and narration names in Latin-script English when English is selected.
+const reciterNameOverrides = {
+ 'عبدالباسط عبدالصمد':'Abdul Basit Abdus Samad','عبد الباسط عبد الصمد':'Abdul Basit Abdus Samad',
+ 'مشاري العفاسي':'Mishary Rashid Alafasy','ماهر المعيقلي':'Maher Al Muaiqly',
+ 'عبدالرحمن السديس':'Abdul Rahman Al Sudais','عبد الرحمن السديس':'Abdul Rahman Al Sudais',
+ 'سعود الشريم':'Saud Al Shuraim','فارس عباد':'Fares Abbad','ياسر الدوسري':'Yasser Al Dosari',
+ 'هاني الرفاعي':'Hani Ar Rifai','أحمد العجمي':'Ahmed Al Ajmi','احمد العجمي':'Ahmed Al Ajmi',
+ 'محمد صديق المنشاوي':'Mohamed Siddiq Al Minshawi','محمود خليل الحصري':'Mahmoud Khalil Al Husary',
+ 'مصطفى إسماعيل':'Mustafa Ismail','مصطفى اسماعيل':'Mustafa Ismail','محمد أيوب':'Muhammad Ayyub',
+ 'علي الحذيفي':'Ali Al Hudhaify','أبو بكر الشاطري':'Abu Bakr Al Shatri','سعد الغامدي':'Saad Al Ghamdi',
+ 'ناصر القطامي':'Nasser Al Qatami','إدريس أبكر':'Idris Abkar','ادريس ابكر':'Idris Abkar',
+ 'عادل الكلباني':'Adel Al Kalbani','عبدالله بصفر':'Abdullah Basfar','عبد الله بصفر':'Abdullah Basfar',
+ 'صلاح البدير':'Salah Al Budair','بندر بليلة':'Bandar Baleela','خالد الجليل':'Khalid Al Jalil',
+ 'يحيى حوى':'Yahya Hawa','عبدالله خياط':'Abdullah Khayat','عبد الله خياط':'Abdullah Khayat',
+ 'محمد جبريل':'Mohamed Jibreel','أبو العينين شعيشع':'Abu Al Ainain Shuaisha',
+ 'الطبلاوي':'Mohamed Mahmoud Al Tablawi','محمد رفعت':'Mohamed Rifaat'
+};
+const narrationNameOverrides = {
+ 'حفص عن عاصم':'Hafs an Asim','ورش عن نافع':'Warsh an Nafi',
+ 'قالون عن نافع':'Qalun an Nafi','الدوري عن أبي عمرو':'Al Duri an Abi Amr',
+ 'شعبة عن عاصم':'Shubah an Asim','السوسي عن أبي عمرو':'Al Susi an Abi Amr',
+ 'البزي عن ابن كثير':'Al Bazzi an Ibn Kathir','قنبل عن ابن كثير':'Qunbul an Ibn Kathir'
+};
+function transliterateArabicName(value){
+ const original=String(value||'').trim();
+ if(!original)return original;
+ const compact=original.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/\\s+/g,' ').trim();
+ if(reciterNameOverrides[compact])return reciterNameOverrides[compact];
+ if(narrationNameOverrides[compact])return narrationNameOverrides[compact];
+ const map={'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ؤ':'w','ئ':'y','پ':'p','چ':'ch','ڤ':'v','گ':'g'};
+ let result='';
+ for(const ch of compact)result+=map[ch]!==undefined?map[ch]:ch;
+ result=result.replace(/(^|\\s)al(?=[a-z])/gi,'$1Al').replace(/\\s+/g,' ').trim();
+ return result.replace(/(^|\\s)([a-z])/g,(_,space,letter)=>space+letter.toUpperCase());
+}
+function displayedRecitationName(item){
+ if(currentLanguage!=='en')return item.name;
+ return transliterateArabicName(item.reciter)+' — '+transliterateArabicName(item.moshafName);
+}
 function applyLanguage(lang){
  currentLanguage=lang;
  try{localStorage.setItem('quran-language',lang)}catch(e){}
@@ -188,7 +227,7 @@ function applyLanguage(lang){
   else note.textContent=en?t.loadNote:'يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.';
  }
  if(verses.length)renderVerses(search?search.value.trim():'');
- if(selected){const sel=document.getElementById('reciter');if(sel&&recitations.length){sel.innerHTML='';recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name+(en?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));if(selected===x)o.selected=true;sel.appendChild(o)})}refreshDownload()}
+ if(selected){const sel=document.getElementById('reciter');if(sel&&recitations.length){sel.innerHTML='';recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(en?displayedRecitationName(x):x.name)+(en?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));if(selected===x)o.selected=true;sel.appendChild(o)})}refreshDownload()}
  if(lastStatusMessage)status(lastStatusMessage);
 }
 
@@ -291,11 +330,11 @@ async function loadReciters(){
    const hasSurah=(m.surah_list||'').split(',').map(Number).includes(2);
    if(hasSurah&&m.server){
     const timingRead=reads.find(x=>Number(x.id)===Number(m.id));
-    recitations.push({name:r.name+' — '+m.name,server:m.server,read:m.id,reciter:r.name,timingRead:timingRead||null,timingAvailable:false});
+    recitations.push({name:r.name+' — '+m.name,reciter:r.name,moshafName:m.name,server:m.server,read:m.id,timingRead:timingRead||null,timingAvailable:false});
    }
   }));
   sel.innerHTML='';
-  recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name+(currentLanguage==='en'?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));sel.appendChild(o)});
+  recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(currentLanguage==='en'?displayedRecitationName(x):x.name)+(currentLanguage==='en'?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));sel.appendChild(o)});
   if(!recitations.length)throw Error('No reciters');
   selected=recitations[0];refreshDownload();await loadTimings();
   status(selected.timingAvailable?'تم اختيار '+selected.reciter+'؛ توقيتات الآيات متاحة في الفهرس.':'تم اختيار '+selected.reciter+'؛ لم يثبت توفر توقيتات كاملة، لذا يتاح تشغيل السورة كاملة فقط.');
