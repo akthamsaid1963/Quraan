@@ -167,14 +167,15 @@ async function loadVerses(){
   document.getElementById('loadNote').textContent='تعذر تحميل النص القرآني من AlQuran Cloud.';
   return;
  }
- try{verses=validateSurahEdition(results[0].value,'النص القرآني');renderVerses()}
+ try{verses=validateSurahEdition(results[0].value,'النص القرآني')}
  catch(e){versesBox.textContent='رفض عرض النص لأن عدد الآيات أو ترقيمها لم يجتز فحص السلامة.';document.getElementById('loadNote').textContent=e.message;return}
  if(results[1].status==='fulfilled'){
   try{tafsirVerses=validateSurahEdition(results[1].value,'التفسير');document.getElementById('loadNote').textContent='تم تحميل 286 آية، و286 مدخلاً للتفسير الميسر بترقيم متسلسل. الربط في الواجهة يتم برقم الآية؛ يلزم الاختبار المرجعي قبل الاعتماد النهائي.'}
   catch(e){tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن بيانات التفسير لم تجتز فحص الاكتمال والترقيم؛ أُوقف عرض التفسير.'}
  }else{tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن تعذر تحميل التفسير الميسر حالياً.'}
  if(results[2].status==='fulfilled'){try{englishVerses=validateSurahEdition(results[2].value,'ترجمة المعاني الإنجليزية')}catch(e){englishVerses=[]}}else{englishVerses=[]}
- if(currentLanguage==='en')document.getElementById('loadNote').textContent='Arabic Quran text is shown alongside an English translation of its meanings where available. The simplified Tafsir remains in Arabic.';
+ if(currentLanguage==='en')document.getElementById('loadNote').textContent=englishVerses.length===286?'English translation of the meanings loaded for all 286 verses. The Quran text remains in Arabic; simplified Tafsir is currently available in Arabic.':'English translation could not be loaded. Please refresh the page or try again later.';
+ renderVerses(document.getElementById('search').value.trim());
 }
 function renderVerses(filter=''){
  versesBox.innerHTML='';
