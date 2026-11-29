@@ -97,6 +97,9 @@ const translations = {
   bismillah:'In the name of Allah, the Most Merciful, the Especially Merciful',
   one:'Once', two:'Twice', three:'3 times', five:'5 times', ten:'10 times', until:'Until stopped',
   tafsirButton:'Simplified Tafsir (Arabic)', listenButton:'▶ Listen to ayah',
+  noResults:'No matching verses found. Try searching the Arabic verse or its English meaning.',
+  tafsirLoading:'Loading the Arabic simplified Tafsir…', tafsirUnavailable:'The Arabic explanation for this ayah is not currently available. Please check your connection and reload.',
+  englishMissing:'English meaning is unavailable for this verse right now.',
   languageButton:'العربية',
   apiFail:'Unable to load the Quran text. No unverified text has been displayed. Check your connection and reload.',
   tafsirFail:'The Quran text loaded, but the simplified Tafsir could not be loaded.',
@@ -179,13 +182,18 @@ async function loadVerses(){
 }
 function renderVerses(filter=''){
  versesBox.innerHTML='';
- const list=verses.filter(v=>!filter||v.text.includes(filter));
- if(!list.length){versesBox.textContent='لا توجد آيات مطابقة للبحث.';return}
+ const query=filter.toLocaleLowerCase();
+ const list=verses.filter(v=>{
+  if(!filter)return true;
+  const english=englishVerses.find(x=>Number(x.numberInSurah)===Number(v.numberInSurah));
+  return v.text.includes(filter)||(currentLanguage==='en'&&english&&english.text.toLocaleLowerCase().includes(query));
+ });
+ if(!list.length){versesBox.textContent=currentLanguage==='en'?translations.en.noResults:'لا توجد آيات مطابقة للبحث.';return}
  list.forEach(v=>{
   const el=document.createElement('article');el.className='ayah';el.id='ayah-'+v.numberInSurah;
   const text=document.createElement('div');text.className='ayah-text';text.textContent=v.text;
   const englishMeaning=englishVerses.find(x=>Number(x.numberInSurah)===Number(v.numberInSurah));
-  if(currentLanguage==='en'&&englishMeaning){const meaning=document.createElement('div');meaning.className='english-meaning';meaning.style.cssText='direction:ltr;text-align:left;font:17px/1.8 Arial,sans-serif;color:#52635b;margin-top:8px';meaning.textContent=englishMeaning.text;el.append(text,meaning)}else{el.append(text)}
+  if(currentLanguage==='en'){const meaning=document.createElement('div');meaning.className='english-meaning';meaning.style.cssText='direction:ltr;text-align:left;font:17px/1.8 Arial,sans-serif;color:#52635b;margin-top:8px';meaning.textContent=englishMeaning?englishMeaning.text:translations.en.englishMissing;el.append(text,meaning)}else{el.append(text)}
   const actions=document.createElement('div');actions.className='ayah-actions';
   const num=document.createElement('span');num.className='num';num.textContent=v.numberInSurah;
   const listen=document.createElement('button');listen.className='secondary';listen.textContent=currentLanguage==='en'?translations.en.listenButton:'▶ استمع للآية';listen.onclick=()=>playAyah(v.numberInSurah);
@@ -277,9 +285,9 @@ function playWhole(){
 }
 function toggleTafsir(n,box){
  if(box.classList.contains('show')){box.classList.remove('show');return}
- box.classList.add('show');box.textContent='جارٍ تحميل التفسير...';
+ box.classList.add('show');box.textContent=currentLanguage==='en'?translations.en.tafsirLoading:'جارٍ تحميل التفسير...';
  const v=tafsirVerses.find(x=>Number(x.numberInSurah)===n);
- box.textContent=v&&v.text?v.text:'لم يتوفر تفسير هذه الآية حالياً. تحقق من الاتصال ثم أعد تحميل الصفحة.';
+ box.textContent=v&&v.text?v.text:(currentLanguage==='en'?translations.en.tafsirUnavailable:'لم يتوفر تفسير هذه الآية حالياً. تحقق من الاتصال ثم أعد تحميل الصفحة.');
 }
 document.getElementById('playAll').onclick=()=>playWhole();
 document.getElementById('pause').onclick=()=>audio.pause();
