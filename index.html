@@ -96,7 +96,7 @@ const translations = {
   loadNote:'Loading the Quran text and simplified Tafsir. Select “Simplified Tafsir” below an ayah to view its explanation.',
   bismillah:'In the name of Allah, the Most Merciful, the Especially Merciful',
   one:'Once', two:'Twice', three:'3 times', five:'5 times', ten:'10 times', until:'Until stopped',
-  tafsirButton:'Simplified Tafsir', listenButton:'▶ Listen to ayah',
+  tafsirButton:'Simplified Tafsir (Arabic)', listenButton:'▶ Listen to ayah',
   languageButton:'العربية',
   apiFail:'Unable to load the Quran text. No unverified text has been displayed. Check your connection and reload.',
   tafsirFail:'The Quran text loaded, but the simplified Tafsir could not be loaded.',
@@ -149,7 +149,7 @@ function applyLanguage(lang){
 
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
-let verses=[],tafsirVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0;
+let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0;
 const pad=n=>String(n).padStart(3,'0');
 const status=message=>{let t=message;if(currentLanguage==='en'&&typeof translations!=='undefined'){const d=translations.en;if(t.startsWith('تعذر تحميل قائمة القراء'))t=d.loadRecitersFail;else if(t.includes('لا تتوفر توقيتات كاملة'))t=d.noTiming;else if(t.startsWith('تشغيل سورة البقرة كاملة بصوت '))t=d.wholePlaying+t.split('بصوت ')[1];else if(t.startsWith('تم اختيار '))t=d.reciterChosen+t.replace('تم اختيار ','').split('؛')[0];else if(t.includes('انتهت تلاوة سورة البقرة'))t=d.ended;else if(t.includes('تم إيقاف التلاوة'))t=d.stopped;else if(t.includes('أدخل رقم آية'))t=d.invalidAyah;else if(t.includes('تعذر تحميل ملف التلاوة'))t=d.audioFail;else if(t.includes('اضغط زر التشغيل'))t=d.audioTap;else if(t.includes('انتهت الآية'))t=d.ayahDone;else if(t.includes('يرجى اختيار قارئ'))t=d.chooseReciter;else if(t.includes('تعذر بدء التلاوة تلقائياً'))t=d.audioTap;}document.getElementById('playerStatus').textContent=t;};
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
@@ -160,7 +160,7 @@ function validateSurahEdition(result,label){
  return ayahs;
 }
 async function loadVerses(){
- const results=await Promise.allSettled([getJSON(API+'/surah/2/quran-uthmani'),getJSON(API+'/surah/2/ar.muyassar')]);
+ const results=await Promise.allSettled([getJSON(API+'/surah/2/quran-uthmani'),getJSON(API+'/surah/2/ar.muyassar'),getJSON(API+'/surah/2/en.sahih')]);
  if(results[0].status!=='fulfilled'){
   versesBox.textContent='تعذر الاتصال بمصدر نص القرآن. لم يتم عرض نص غير متحقق منه؛ تحقق من الاتصال ثم أعد التحميل.';
   document.getElementById('loadNote').textContent='تعذر تحميل النص القرآني من AlQuran Cloud.';
@@ -172,6 +172,8 @@ async function loadVerses(){
   try{tafsirVerses=validateSurahEdition(results[1].value,'التفسير');document.getElementById('loadNote').textContent='تم تحميل 286 آية، و286 مدخلاً للتفسير الميسر بترقيم متسلسل. الربط في الواجهة يتم برقم الآية؛ يلزم الاختبار المرجعي قبل الاعتماد النهائي.'}
   catch(e){tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن بيانات التفسير لم تجتز فحص الاكتمال والترقيم؛ أُوقف عرض التفسير.'}
  }else{tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن تعذر تحميل التفسير الميسر حالياً.'}
+ if(results[2].status==='fulfilled'){try{englishVerses=validateSurahEdition(results[2].value,'ترجمة المعاني الإنجليزية')}catch(e){englishVerses=[]}}else{englishVerses=[]}
+ if(currentLanguage==='en')document.getElementById('loadNote').textContent='Arabic Quran text is shown alongside an English translation of its meanings where available. The simplified Tafsir remains in Arabic.';
 }
 function renderVerses(filter=''){
  versesBox.innerHTML='';
@@ -180,13 +182,15 @@ function renderVerses(filter=''){
  list.forEach(v=>{
   const el=document.createElement('article');el.className='ayah';el.id='ayah-'+v.numberInSurah;
   const text=document.createElement('div');text.className='ayah-text';text.textContent=v.text;
+  const englishMeaning=englishVerses.find(x=>Number(x.numberInSurah)===Number(v.numberInSurah));
+  if(currentLanguage==='en'&&englishMeaning){const meaning=document.createElement('div');meaning.className='english-meaning';meaning.style.cssText='direction:ltr;text-align:left;font:17px/1.8 Arial,sans-serif;color:#52635b;margin-top:8px';meaning.textContent=englishMeaning.text;el.append(text,meaning)}else{el.append(text)}
   const actions=document.createElement('div');actions.className='ayah-actions';
   const num=document.createElement('span');num.className='num';num.textContent=v.numberInSurah;
   const listen=document.createElement('button');listen.className='secondary';listen.textContent=currentLanguage==='en'?translations.en.listenButton:'▶ استمع للآية';listen.onclick=()=>playAyah(v.numberInSurah);
   const tafsirBtn=document.createElement('button');tafsirBtn.className='secondary';tafsirBtn.textContent=currentLanguage==='en'?translations.en.tafsirButton:'التفسير الميسر';
   const tafsir=document.createElement('div');tafsir.className='tafsir';
   tafsirBtn.onclick=()=>toggleTafsir(v.numberInSurah,tafsir);
-  actions.append(num,listen,tafsirBtn);el.append(text,actions,tafsir);versesBox.appendChild(el);
+  actions.append(num,listen,tafsirBtn);el.append(actions,tafsir);versesBox.appendChild(el);
  });
 }
 async function loadReciters(){
