@@ -119,7 +119,10 @@ const translations = {
   reciterChosen:'Selected reciter: ',
   timingReady:'Ayah timings are listed for this recitation; please verify playback.',
   timingIndex:'Ayah timings are listed in the index',
-  fullRecitation:'Full recitation'
+  fullRecitation:'Full recitation',
+  playerIntro:'Choose a reciter. Individual-ayah playback and repetition require complete verified timings; full-surah playback is available separately.',
+  timingReady:'This recitation has a timing index, but ayah playback is enabled only after all timings pass validation.',
+  sourceCredit:'English meanings: Sahih International, delivered by AlQuran Cloud.'
  },
  ar: {
   languageButton:'English'
@@ -128,34 +131,84 @@ const translations = {
 let currentLanguage='ar';
 function applyLanguage(lang){
  currentLanguage=lang;
- const en=lang==='en', t=translations[lang];
+ const en=lang==='en', t=translations.en;
  document.documentElement.lang=lang;
  document.documentElement.dir=en?'ltr':'rtl';
  document.body.classList.toggle('english',en);
- const set=(sel,value)=>{const el=document.querySelector(sel);if(el)el.textContent=value};
- if(en){
-  document.title='Surah Al-Baqarah | Noor Al-Quran';set('.brand',t.brand);set('.hero h1',t.title);
-  const ps=document.querySelectorAll('.hero p');if(ps[0])ps[0].textContent=t.subtitle;if(ps[1])ps[1].textContent=t.dedication;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(t[key])el.placeholder=t[key]});
-  const options=document.querySelectorAll('#repeat option');['one','two','three','five','ten','until'].forEach((key,i)=>{if(options[i])options[i].textContent=t[key]});
-  const links=document.querySelectorAll('.playlist-link');links.forEach(el=>el.textContent=t.playlistLink1);
-  document.querySelectorAll('.video-playlist + .playlist-link').forEach(el=>el.textContent=t.playlistLink1);
-  const smalls=document.querySelectorAll('.video-playlist + .playlist-link + .small');smalls.forEach(el=>el.textContent=t.sourceNote);
-  const b=document.querySelector('.bismillah');if(b)b.textContent=t.bismillah;
-  const note=document.getElementById('loadNote');if(note)note.textContent=verses.length?(englishVerses.length===286?'English meanings are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains available in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):t.loadNote;const ps=document.querySelectorAll('#tafsir-othman-series > .small, #tafsir-taimiyyah-zubair > .small');if(ps[1])ps[1].textContent=t.sourceNote;
-  const toggle=document.getElementById('languageToggle');toggle.textContent=t.languageButton;
-  if(verses.length)renderVerses(document.getElementById('search').value.trim());
- }else{
-  location.reload();
+ document.title=en?'Surah Al-Baqarah | Noor Al-Quran':'سورة البقرة | نور القرآن';
+ const meta=document.querySelector('meta[name="description"]');
+ if(meta)meta.content=en?'Read Surah Al-Baqarah with Arabic Quran text, English meanings, Arabic simplified Tafsir and recitations.':'موقع سورة البقرة برسم مصحف المدينة، مع التفسير الميسر وتلاوات القراء وإمكانية تحميل السورة MP3.';
+ const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
+ set('.brand',en?t.brand:'✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦');
+ set('.hero h1',en?t.title:'سُورَةُ الْبَقَرَة');
+ const hero=document.querySelectorAll('.hero p');
+ if(hero[0])hero[0].textContent=en?t.subtitle:'النص العثماني الإلكتروني • رواية حفص عن عاصم • التفسير الميسر';
+ if(hero[1])hero[1].textContent=en?t.dedication:'• صدقة جارية •';
+ const labels=en?{
+  '#tafsir-othman-title':t.othmanTitle,'#tafsir-taimiyyah-title':t.taimiyyahTitle,
+  '#tafsir-othman-series > .small:nth-of-type(1)':t.othmanDesc,
+  '#tafsir-taimiyyah-zubair > .small:nth-of-type(1)':t.taimiyyahDesc,
+  '.panel h2[data-i18n="playerTitle"]':t.playerTitle,
+  '.panel h2[data-i18n="versesTitle"]':t.versesTitle,
+  'label[for="reciter"]':t.reciterLabel,'label[for="repeat"]':t.repeatLabel,
+  'label[for="jump"]':t.jumpLabel,'#go':t.go,'#playAll':t.playAll,
+  '#pause':t.pause,'#stop':t.stop,'#prev':t.prev,'#next':t.next,
+  '#downloadMp3':t.download
+ }:{
+  '#tafsir-othman-title':'تفسير سورة البقرة كاملاً — الشيخ عثمان الخميس (ترجمة إنجليزية)',
+  '#tafsir-taimiyyah-title':'تفسير سورة البقرة — الأستاذة تيمية زبير',
+  '#tafsir-othman-series > .small:nth-of-type(1)':'سلسلة تفسير سورة البقرة للشيخ عثمان الخميس مع ترجمة إنجليزية. اختر الدروس من قائمة التشغيل داخل المشغل، أو افتح القائمة مباشرة على YouTube.',
+  '#tafsir-taimiyyah-zubair > .small:nth-of-type(1)':'جميع حلقات قائمة التشغيل «02 - Surah Al Baqarah - Quran Tafseer - Taimiyyah Zubair Binte Dr Farhat Hashmi» من قناة Islamic Institute، مع الحفاظ على ترتيبها الأصلي. اختر أي حلقة من قائمة التشغيل داخل المشغل.',
+  '.panel h2[data-i18n="playerTitle"]':'مشغل التلاوة',
+  '.panel h2[data-i18n="versesTitle"]':'آيات سورة البقرة والتفسير الميسر',
+  'label[for="reciter"]':'اختر القارئ المصري أو العربي','label[for="repeat"]':'عدد تكرار الآية',
+  'label[for="jump"]':'الانتقال إلى آية','#go':'انتقال إلى الآية',
+  '#playAll':'▶ تشغيل السورة كاملة','#pause':'Ⅱ إيقاف مؤقت','#stop':'■ إيقاف',
+  '#prev':'السابق','#next':'التالي','#downloadMp3':'⬇ فتح ملف سورة البقرة MP3'
+ };
+ Object.entries(labels).forEach(([selector,value])=>set(selector,value));
+ const search=document.getElementById('search');
+ if(search)search.placeholder=en?t.searchPlaceholder:'ابحث في آيات السورة...';
+ const repeat=document.querySelectorAll('#repeat option');
+ const arRepeat=['مرة واحدة','مرتان','3 مرات','5 مرات','10 مرات','حتى الإيقاف'];
+ const enRepeat=[t.one,t.two,t.three,t.five,t.ten,t.until];
+ (en?enRepeat:arRepeat).forEach((value,i)=>{if(repeat[i])repeat[i].textContent=value});
+ document.querySelectorAll('.playlist-link').forEach((el,i)=>el.textContent=en?(i===0?t.playlistLink1:t.playlistLink2):(i===0?'فتح قائمة التشغيل على YouTube':'فتح قائمة التشغيل على YouTube'));
+ document.querySelectorAll('.video-playlist + .playlist-link + .small').forEach(el=>el.textContent=en?t.sourceNote:'يتم تشغيل الفيديوهات من YouTube مباشرة؛ لا يتم تنزيلها أو إعادة استضافتها على هذا الموقع.');
+ const b=document.querySelector('.bismillah');if(b)b.textContent=en?t.bismillah:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+ const toggle=document.getElementById('languageToggle');toggle.textContent=en?'العربية':'English';
+ const note=document.getElementById('loadNote');
+ if(note){
+  if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
+  else note.textContent=en?t.loadNote:'يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.';
  }
+ if(verses.length)renderVerses(search?search.value.trim():'');
+ if(selected)refreshDownload();
 }
 
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
 let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0;
 const pad=n=>String(n).padStart(3,'0');
-const status=message=>{let t=message;if(currentLanguage==='en'&&typeof translations!=='undefined'){const d=translations.en;if(t.startsWith('تعذر تحميل قائمة القراء'))t=d.loadRecitersFail;else if(t.includes('لا تتوفر توقيتات كاملة'))t=d.noTiming;else if(t.startsWith('تشغيل سورة البقرة كاملة بصوت '))t=d.wholePlaying+t.split('بصوت ')[1];else if(t.startsWith('تم اختيار '))t=d.reciterChosen+t.replace('تم اختيار ','').split('؛')[0];else if(t.includes('انتهت تلاوة سورة البقرة'))t=d.ended;else if(t.includes('تم إيقاف التلاوة'))t=d.stopped;else if(t.includes('أدخل رقم آية'))t=d.invalidAyah;else if(t.includes('تعذر تحميل ملف التلاوة'))t=d.audioFail;else if(t.includes('اضغط زر التشغيل'))t=d.audioTap;else if(t.includes('انتهت الآية'))t=d.ayahDone;else if(t.includes('يرجى اختيار قارئ'))t=d.chooseReciter;else if(t.includes('تعذر بدء التلاوة تلقائياً'))t=d.audioTap;}document.getElementById('playerStatus').textContent=t;};
+const status=message=>{
+ let t=message;
+ if(currentLanguage==='en'){
+  const d=translations.en;
+  if(t.startsWith('تعذر تحميل قائمة القراء'))t=d.loadRecitersFail;
+  else if(t.includes('لا تتوفر توقيتات كاملة'))t=d.noTiming;
+  else if(t.startsWith('تشغيل سورة البقرة كاملة بصوت '))t=d.wholePlaying+t.split('بصوت ')[1];
+  else if(t.startsWith('تم اختيار '))t=d.reciterChosen+t.replace('تم اختيار ','').split('؛')[0];
+  else if(t.includes('انتهت تلاوة سورة البقرة'))t=d.ended;
+  else if(t.includes('تم إيقاف التلاوة'))t=d.stopped;
+  else if(t.includes('أدخل رقم آية'))t=d.invalidAyah;
+  else if(t.includes('تعذر تحميل ملف التلاوة'))t=d.audioFail;
+  else if(t.includes('اضغط تشغيل')||t.includes('تعذر بدء التلاوة تلقائياً'))t=d.audioTap;
+  else if(t.includes('انتهت الآية'))t=d.ayahDone;
+  else if(t.includes('يرجى اختيار قارئ'))t=d.chooseReciter;
+  else if(t.includes('تم اختيار')&&t.includes('توقيتات الآيات'))t=d.timingReady;
+ }
+ document.getElementById('playerStatus').textContent=t;
+};
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function validateSurahEdition(result,label){
  const data=result&&result.data, ayahs=data&&data.ayahs;
@@ -217,7 +270,7 @@ async function loadReciters(){
    }
   }));
   sel.innerHTML='';
-  recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name+(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة');sel.appendChild(o)});
+  recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name+(currentLanguage==='en'?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));sel.appendChild(o)});
   if(!recitations.length)throw Error('No reciters');
   selected=recitations[0];refreshDownload();await loadTimings();
   status(selected.timingAvailable?'تم اختيار '+selected.reciter+'؛ توقيتات الآيات متاحة في الفهرس.':'تم اختيار '+selected.reciter+'؛ لم يثبت توفر توقيتات كاملة، لذا يتاح تشغيل السورة كاملة فقط.');
@@ -248,7 +301,7 @@ async function loadTimings(){
 function fileUrl(){if(!selected)return '';const base=(selected.timingRead&&selected.timingRead.folder_url)||selected.server;return base.replace(/\/?$/,'/')+pad(2)+'.mp3'}
 function refreshDownload(){
  const a=document.getElementById('downloadMp3');
- if(selected){a.href=fileUrl();a.style.opacity='1';a.setAttribute('aria-disabled','false');a.textContent='⬇ فتح ملف سورة البقرة MP3 من خادم القارئ'}
+ if(selected){a.href=fileUrl();a.style.opacity='1';a.setAttribute('aria-disabled','false');a.textContent=currentLanguage==='en'?'⬇ Open Surah Al-Baqarah MP3 from reciter server':'⬇ فتح ملف سورة البقرة MP3 من خادم القارئ'}
  else{a.href='#';a.style.opacity='.5';a.setAttribute('aria-disabled','true')}
 }
 function highlight(n){
