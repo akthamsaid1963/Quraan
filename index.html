@@ -182,7 +182,7 @@ function applyLanguage(lang){
  const playerStatus=document.getElementById('playerStatus');if(playerStatus&&!lastStatusMessage)playerStatus.textContent=en?t.playerIntro:'اختر قارئاً. لا يعمل تشغيل الآية منفردة أو تكرارها إلا إذا توفرت توقيتات كاملة وموثقة لذلك التسجيل؛ أما تشغيل السورة كاملة فيعتمد على رابط الملف.';
  const note=document.getElementById('loadNote');
  if(note){
-  if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
+  if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings (Sahih International, via AlQuran Cloud) are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
   else note.textContent=en?t.loadNote:'يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.';
  }
  if(verses.length)renderVerses(search?search.value.trim():'');
