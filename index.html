@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://api.alquran.cloud">
 <link rel="preconnect" href="https://www.mp3quran.net">
 <style>
-.language-switch{position:absolute;top:14px;inset-inline-end:16px;width:auto;padding:7px 13px;background:#f4f0e5;color:var(--green);border:1px solid var(--gold);font:600 14px sans-serif}.hero{position:relative}.ayah-text{direction:rtl;text-align:justify}.tafsir{direction:rtl;text-align:right}body.english{font-family:Arial,Helvetica,sans-serif}body.english .tafsir{direction:ltr;text-align:left;border-right:0;border-left:3px solid var(--gold)}body.english .ayah-text{direction:rtl;text-align:right}
+.language-switch{position:absolute;top:14px;inset-inline-end:16px;width:auto;padding:7px 13px;background:#f4f0e5;color:var(--green);border:1px solid var(--gold);font:600 14px sans-serif}.hero{position:relative}.ayah-text{direction:rtl;text-align:justify}.tafsir{direction:rtl;text-align:right}body.english{font-family:Arial,Helvetica,sans-serif}body.english .tafsir{direction:rtl;text-align:right;border-right:3px solid var(--gold);border-left:0}body.english .ayah-text{direction:rtl;text-align:right}
 :root{--green:#123d32;--green2:#1d5b49;--gold:#c6a45b;--paper:#fbf8ef;--ink:#26352f;--muted:#748078;--line:#e8e1d1}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
 header{position:relative;background:radial-gradient(circle at 50% 0,#28664f 0,#123d32 58%,#0b2923 100%);color:#fff;padding:30px 18px 34px;text-align:center;border-bottom:4px solid var(--gold)}
@@ -176,7 +176,8 @@ function applyLanguage(lang){
  document.querySelectorAll('.playlist-link').forEach((el,i)=>el.textContent=en?(i===0?t.playlistLink1:t.playlistLink2):(i===0?'فتح قائمة التشغيل على YouTube':'فتح قائمة التشغيل على YouTube'));
  document.querySelectorAll('.video-playlist + .playlist-link + .small').forEach(el=>el.textContent=en?t.sourceNote:'يتم تشغيل الفيديوهات من YouTube مباشرة؛ لا يتم تنزيلها أو إعادة استضافتها على هذا الموقع.');
  const b=document.querySelector('.bismillah');if(b)b.textContent=en?t.bismillah:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
- const toggle=document.getElementById('languageToggle');toggle.textContent=en?'العربية':'English';
+ const toggle=document.getElementById('languageToggle');toggle.textContent=en?'العربية':'English';toggle.setAttribute('aria-label',en?'Switch to Arabic':'Switch to English');
+ const playerStatus=document.getElementById('playerStatus');if(playerStatus&&!lastStatusMessage)playerStatus.textContent=en?t.playerIntro:'اختر قارئاً. لا يعمل تشغيل الآية منفردة أو تكرارها إلا إذا توفرت توقيتات كاملة وموثقة لذلك التسجيل؛ أما تشغيل السورة كاملة فيعتمد على رابط الملف.';
  const note=document.getElementById('loadNote');
  if(note){
   if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
