@@ -129,8 +129,10 @@ const translations = {
  }
 };
 let currentLanguage='ar';
+try{if(localStorage.getItem('quran-language')==='en')currentLanguage='en'}catch(e){}
 function applyLanguage(lang){
  currentLanguage=lang;
+ try{localStorage.setItem('quran-language',lang)}catch(e){}
  const en=lang==='en', t=translations.en;
  document.documentElement.lang=lang;
  document.documentElement.dir=en?'ltr':'rtl';
@@ -357,6 +359,7 @@ document.getElementById('search').oninput=e=>renderVerses(e.target.value.trim())
 audio.onended=()=>{if(mode==='whole')status('انتهت تلاوة سورة البقرة.')};
 audio.onerror=()=>status('تعذر تحميل ملف التلاوة من الخادم المختار. جرّب قارئاً آخر أو افتح رابط MP3 مباشرة.');
 document.getElementById('languageToggle').onclick=()=>applyLanguage(currentLanguage==='ar'?'en':'ar');
+applyLanguage(currentLanguage);
 loadVerses();loadReciters();
 </script>
 </body></html>
