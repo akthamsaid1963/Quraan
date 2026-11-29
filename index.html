@@ -183,18 +183,21 @@ function applyLanguage(lang){
   else note.textContent=en?t.loadNote:'يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.';
  }
  if(verses.length)renderVerses(search?search.value.trim():'');
- if(selected)refreshDownload();
+ if(selected){const sel=document.getElementById('reciter');if(sel&&recitations.length){sel.innerHTML='';recitations.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name+(en?(x.timingRead?' — ayah timings listed':' — full surah'):(x.timingRead?' — توقيت الآيات مدرج في الفهرس':' — تلاوة كاملة'));if(selected===x)o.selected=true;sel.appendChild(o)})}refreshDownload()}
+ if(lastStatusMessage)status(lastStatusMessage);
 }
 
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
-let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0;
+let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0,lastStatusMessage='';
 const pad=n=>String(n).padStart(3,'0');
 const status=message=>{
  let t=message;
  if(currentLanguage==='en'){
   const d=translations.en;
   if(t.startsWith('تعذر تحميل قائمة القراء'))t=d.loadRecitersFail;
+  else if(t.startsWith('تم اختيار ')&&t.includes('توقيتات الآيات'))t=d.timingReady;
+  else if(t.includes('يتاح تشغيل السورة كاملة'))t=d.wholeOnly;
   else if(t.includes('لا تتوفر توقيتات كاملة'))t=d.noTiming;
   else if(t.startsWith('تشغيل سورة البقرة كاملة بصوت '))t=d.wholePlaying+t.split('بصوت ')[1];
   else if(t.startsWith('تم اختيار '))t=d.reciterChosen+t.replace('تم اختيار ','').split('؛')[0];
@@ -207,7 +210,7 @@ const status=message=>{
   else if(t.includes('يرجى اختيار قارئ'))t=d.chooseReciter;
   else if(t.includes('تم اختيار')&&t.includes('توقيتات الآيات'))t=d.timingReady;
  }
- document.getElementById('playerStatus').textContent=t;
+ lastStatusMessage=message;document.getElementById('playerStatus').textContent=t;
 };
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function validateSurahEdition(result,label){
@@ -219,12 +222,12 @@ function validateSurahEdition(result,label){
 async function loadVerses(){
  const results=await Promise.allSettled([getJSON(API+'/surah/2/quran-uthmani'),getJSON(API+'/surah/2/ar.muyassar'),getJSON(API+'/surah/2/en.sahih')]);
  if(results[0].status!=='fulfilled'){
-  versesBox.textContent='تعذر الاتصال بمصدر نص القرآن. لم يتم عرض نص غير متحقق منه؛ تحقق من الاتصال ثم أعد التحميل.';
-  document.getElementById('loadNote').textContent='تعذر تحميل النص القرآني من AlQuran Cloud.';
+  versesBox.textContent=currentLanguage==='en'?translations.en.apiFail:'تعذر الاتصال بمصدر نص القرآن. لم يتم عرض نص غير متحقق منه؛ تحقق من الاتصال ثم أعد التحميل.';
+  document.getElementById('loadNote').textContent=currentLanguage==='en'?translations.en.apiFail:'تعذر تحميل النص القرآني من AlQuran Cloud.';
   return;
  }
  try{verses=validateSurahEdition(results[0].value,'النص القرآني')}
- catch(e){versesBox.textContent='رفض عرض النص لأن عدد الآيات أو ترقيمها لم يجتز فحص السلامة.';document.getElementById('loadNote').textContent=e.message;return}
+ catch(e){versesBox.textContent=currentLanguage==='en'?translations.en.apiFail:'رفض عرض النص لأن عدد الآيات أو ترقيمها لم يجتز فحص السلامة.';document.getElementById('loadNote').textContent=e.message;return}
  if(results[1].status==='fulfilled'){
   try{tafsirVerses=validateSurahEdition(results[1].value,'التفسير');document.getElementById('loadNote').textContent='تم تحميل 286 آية، و286 مدخلاً للتفسير الميسر بترقيم متسلسل. الربط في الواجهة يتم برقم الآية؛ يلزم الاختبار المرجعي قبل الاعتماد النهائي.'}
   catch(e){tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن بيانات التفسير لم تجتز فحص الاكتمال والترقيم؛ أُوقف عرض التفسير.'}
@@ -278,7 +281,7 @@ async function loadReciters(){
    audio.pause();audio.ontimeupdate=null;selected=recitations[Number(sel.value)];refreshDownload();await loadTimings();
    status(selected.timingAvailable?'تم اختيار '+selected.reciter+'؛ تشغيل الآية والتكرار متاحان مبدئياً.':'تم اختيار '+selected.reciter+'؛ يتاح تشغيل السورة كاملة فقط لعدم توفر توقيتات كاملة.');
   };
- }catch(e){sel.innerHTML='<option value="">تعذر تحميل القراء</option>';status('تعذر تحميل قائمة القراء. تحقق من خدمة MP3Quran ثم أعد تحميل الصفحة.')}
+ }catch(e){sel.innerHTML='<option value="">'+(currentLanguage==='en'?'Unable to load reciters':'تعذر تحميل القراء')+'</option>';status('تعذر تحميل قائمة القراء. تحقق من خدمة MP3Quran ثم أعد تحميل الصفحة.')}
 }
 async function loadTimings(){
  timings=[];if(!selected)return;
