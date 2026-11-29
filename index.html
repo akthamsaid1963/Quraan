@@ -25,7 +25,7 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 .ayah-text{font-size:clamp(24px,3.2vw,33px);line-height:2.15;text-align:justify;color:#172f28}.ayah-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
 .num{display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid var(--gold);border-radius:50%;color:#8b6c2f;font:14px sans-serif;flex-shrink:0}
 .ayah-actions button{width:auto;font-size:13px;padding:7px 12px}.tafsir{display:none;background:#f8f6ef;border-right:3px solid var(--gold);padding:13px 15px;margin-top:12px;border-radius:8px;line-height:2;font-size:18px;white-space:pre-wrap}.tafsir.show{display:block}
-.searchbar{margin:12px 0 2px}.searchbar input{width:100%}footer{text-align:center;color:var(--muted);padding:28px 15px;font-size:13px}
+.favorite-btn{width:38px;min-width:38px;height:38px;padding:4px;display:inline-grid;place-items:center;font:26px/1 Arial,sans-serif;color:#9a7b3c;background:#f4f0e5;border:1px solid var(--line);border-radius:10px}.favorite-btn[aria-pressed="true"]{color:#b8860b;background:#fff7dc;border-color:var(--gold)}.favorite-btn:focus-visible,#favoritesToggle:focus-visible{outline:3px solid #287d91;outline-offset:3px}.favorites-toolbar{display:flex;gap:8px;align-items:center;margin-top:8px}.favorites-toolbar button{width:auto;white-space:nowrap}.searchbar{margin:12px 0 2px}.searchbar input{width:100%}footer{text-align:center;color:var(--muted);padding:28px 15px;font-size:13px}
 .video-playlist{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#102b24}.video-playlist iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.playlist-link{display:inline-block;margin-top:12px;color:var(--green2);font-weight:700;text-decoration:underline}
 @media(max-width:600px){.panel{padding:14px}.player button{flex:1}.ayah{padding:16px 4px}.ayah-actions button{flex:1}}
 </style>
@@ -71,7 +71,7 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <section class="panel">
 <h2 data-i18n="versesTitle">آيات سورة البقرة والتفسير الميسر</h2>
 <div class="small" id="loadNote">يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.</div>
-<div class="searchbar"><input id="search" type="search" placeholder="ابحث في آيات السورة..." data-i18n-placeholder="searchPlaceholder"></div>
+<div class="searchbar"><input id="search" type="search" placeholder="ابحث في آيات السورة..." data-i18n-placeholder="searchPlaceholder"><div class="favorites-toolbar"><button class="secondary" id="favoritesToggle" type="button" aria-pressed="false">☆ عرض المفضلة فقط</button><span class="small" id="favoritesCount" aria-live="polite"></span></div></div>
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="verses"><p class="status">جارٍ تحميل آيات سورة البقرة...</p></div>
 </section>
@@ -195,6 +195,11 @@ function applyLanguage(lang){
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
 let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0,lastStatusMessage='';
+let favoriteAyahs=new Set(),showFavoritesOnly=false;
+try{const saved=JSON.parse(localStorage.getItem('quraan-favorite-ayahs')||'[]');if(Array.isArray(saved))favoriteAyahs=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=286));}catch(e){}
+function saveFavorites(){try{localStorage.setItem('quraan-favorite-ayahs',JSON.stringify([...favoriteAyahs]));}catch(e){status(currentLanguage==='en'?'Favorites could not be saved in this browser.':'تعذر حفظ المفضلة في هذا المتصفح.');}}
+function updateFavoritesToolbar(){const b=document.getElementById('favoritesToggle'),c=document.getElementById('favoritesCount');if(b){b.setAttribute('aria-pressed',String(showFavoritesOnly));b.textContent=showFavoritesOnly?(currentLanguage==='en'?'★ Showing favorites':'★ عرض المفضلة فقط'):(currentLanguage==='en'?'☆ Show favorites only':'☆ عرض المفضلة فقط');}if(c)c.textContent=currentLanguage==='en'?favoriteAyahs.size+' saved':favoriteAyahs.size+' آية محفوظة';}
+function toggleFavorite(n){if(favoriteAyahs.has(n))favoriteAyahs.delete(n);else favoriteAyahs.add(n);saveFavorites();updateFavoritesToolbar();renderVerses(document.getElementById('search').value.trim());}
 const pad=n=>String(n).padStart(3,'0');
 const status=message=>{
  let t=message;
@@ -255,6 +260,7 @@ function renderVerses(filter=''){
  versesBox.innerHTML='';
  const query=filter.toLocaleLowerCase();
  const list=verses.filter(v=>{
+  if(showFavoritesOnly&&!favoriteAyahs.has(Number(v.numberInSurah)))return false;
   if(!filter)return true;
   const english=englishVerses.find(x=>Number(x.numberInSurah)===Number(v.numberInSurah));
   return v.text.includes(filter)||(currentLanguage==='en'&&english&&english.text.toLocaleLowerCase().includes(query));
@@ -268,10 +274,11 @@ function renderVerses(filter=''){
   const actions=document.createElement('div');actions.className='ayah-actions';
   const num=document.createElement('span');num.className='num';num.textContent=v.numberInSurah;
   const listen=document.createElement('button');listen.className='secondary';listen.textContent=currentLanguage==='en'?translations.en.listenButton:'▶ استمع للآية';listen.onclick=()=>playAyah(v.numberInSurah);
+  const favorite=document.createElement('button');favorite.type='button';favorite.className='favorite-btn';favorite.textContent=favoriteAyahs.has(Number(v.numberInSurah))?'★':'☆';favorite.setAttribute('aria-pressed',String(favoriteAyahs.has(Number(v.numberInSurah))));favorite.setAttribute('aria-label',(favoriteAyahs.has(Number(v.numberInSurah))?(currentLanguage==='en'?'Remove ayah from favorites':'إزالة الآية من المفضلة'):(currentLanguage==='en'?'Add ayah to favorites':'إضافة الآية إلى المفضلة'))+' '+v.numberInSurah);favorite.title=favorite.getAttribute('aria-label');favorite.onclick=()=>toggleFavorite(Number(v.numberInSurah));
   const tafsirBtn=document.createElement('button');tafsirBtn.className='secondary';tafsirBtn.textContent=currentLanguage==='en'?translations.en.tafsirButton:'التفسير الميسر';
   const tafsir=document.createElement('div');tafsir.className='tafsir';
   tafsirBtn.onclick=()=>toggleTafsir(v.numberInSurah,tafsir);
-  actions.append(num,listen,tafsirBtn);el.append(actions,tafsir);versesBox.appendChild(el);
+  actions.append(num,listen,favorite,tafsirBtn);el.append(actions,tafsir);versesBox.appendChild(el);
  });
 }
 async function loadReciters(){
@@ -368,10 +375,12 @@ document.getElementById('next').onclick=()=>playAyah(Math.min(286,current+1));
 document.getElementById('go').onclick=()=>{const n=Number(document.getElementById('jump').value);if(n>=1&&n<=286)playAyah(n);else status('أدخل رقم آية من 1 إلى 286.')};
 document.getElementById('repeat').onchange=e=>repeatCount=Number(e.target.value);
 document.getElementById('search').oninput=e=>renderVerses(e.target.value.trim());
+document.getElementById('favoritesToggle').onclick=()=>{showFavoritesOnly=!showFavoritesOnly;updateFavoritesToolbar();renderVerses(document.getElementById('search').value.trim());};
 audio.onended=()=>{if(mode==='whole')status('انتهت تلاوة سورة البقرة.')};
 audio.onerror=()=>status('تعذر تحميل ملف التلاوة من الخادم المختار. جرّب قارئاً آخر أو افتح رابط MP3 مباشرة.');
 document.getElementById('languageToggle').onclick=()=>applyLanguage(currentLanguage==='ar'?'en':'ar');
 applyLanguage(currentLanguage);
+updateFavoritesToolbar();
 loadVerses();loadReciters();
 </script>
 </body></html>
