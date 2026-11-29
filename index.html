@@ -223,20 +223,30 @@ function validateSurahEdition(result,label){
  return ayahs;
 }
 async function loadVerses(){
- const results=await Promise.allSettled([getJSON(API+'/surah/2/quran-uthmani'),getJSON(API+'/surah/2/ar.muyassar'),getJSON(API+'/surah/2/en.sahih')]);
- if(results[0].status!=='fulfilled'){
+ // Start optional editions in parallel, but never make the Arabic Quran text wait for them.
+ const tafsirPromise=getJSON(API+'/surah/2/ar.muyassar').then(result=>validateSurahEdition(result,'التفسير')).catch(()=>null);
+ const englishPromise=getJSON(API+'/surah/2/en.sahih').then(result=>validateSurahEdition(result,'ترجمة المعاني الإنجليزية')).catch(()=>null);
+ try{
+  const quranResult=await getJSON(API+'/surah/2/quran-uthmani');
+  verses=validateSurahEdition(quranResult,'النص القرآني');
+ }catch(e){
   versesBox.textContent=currentLanguage==='en'?translations.en.apiFail:'تعذر الاتصال بمصدر نص القرآن. لم يتم عرض نص غير متحقق منه؛ تحقق من الاتصال ثم أعد التحميل.';
   document.getElementById('loadNote').textContent=currentLanguage==='en'?translations.en.apiFail:'تعذر تحميل النص القرآني من AlQuran Cloud.';
   return;
  }
- try{verses=validateSurahEdition(results[0].value,'النص القرآني')}
- catch(e){versesBox.textContent=currentLanguage==='en'?translations.en.apiFail:'رفض عرض النص لأن عدد الآيات أو ترقيمها لم يجتز فحص السلامة.';document.getElementById('loadNote').textContent=e.message;return}
- if(results[1].status==='fulfilled'){
-  try{tafsirVerses=validateSurahEdition(results[1].value,'التفسير');document.getElementById('loadNote').textContent='تم تحميل 286 آية، و286 مدخلاً للتفسير الميسر بترقيم متسلسل. الربط في الواجهة يتم برقم الآية؛ يلزم الاختبار المرجعي قبل الاعتماد النهائي.'}
-  catch(e){tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن بيانات التفسير لم تجتز فحص الاكتمال والترقيم؛ أُوقف عرض التفسير.'}
- }else{tafsirVerses=[];document.getElementById('loadNote').textContent='تم تحميل النص القرآني، لكن تعذر تحميل التفسير الميسر حالياً.'}
- if(results[2].status==='fulfilled'){try{englishVerses=validateSurahEdition(results[2].value,'ترجمة المعاني الإنجليزية')}catch(e){englishVerses=[]}}else{englishVerses=[]}
- if(currentLanguage==='en')document.getElementById('loadNote').textContent=englishVerses.length===286?'English translation of the meanings loaded for all 286 verses. The Quran text remains in Arabic; simplified Tafsir is currently available in Arabic.':'English translation could not be loaded. Please refresh the page or try again later.';
+ // Render the verified Arabic verses immediately; translation/Tafsir latency cannot block the reader.
+ renderVerses(document.getElementById('search').value.trim());
+ document.getElementById('loadNote').textContent=currentLanguage==='en'?'Arabic Quran text loaded. Loading English meanings and Tafsir…':'تم تحميل نص سورة البقرة. جارٍ تحميل التفسير والترجمة الإضافية…';
+ const [tafsirResult,englishResult]=await Promise.all([tafsirPromise,englishPromise]);
+ tafsirVerses=tafsirResult||[];
+ englishVerses=englishResult||[];
+ if(currentLanguage==='en'){
+  document.getElementById('loadNote').textContent=englishVerses.length===286?'English meanings loaded for all 286 verses. Simplified Tafsir remains in Arabic.':'Arabic Quran text loaded. English meanings are temporarily unavailable; please try again later.';
+ }else if(tafsirVerses.length===286){
+  document.getElementById('loadNote').textContent='تم تحميل 286 آية وبيانات التفسير الميسر.';
+ }else{
+  document.getElementById('loadNote').textContent='تم تحميل الآيات. التفسير الميسر غير متاح مؤقتاً.';
+ }
  renderVerses(document.getElementById('search').value.trim());
 }
 function renderVerses(filter=''){
