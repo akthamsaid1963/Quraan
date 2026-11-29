@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://api.alquran.cloud">
 <link rel="preconnect" href="https://www.mp3quran.net">
 <style>
+.language-switch{position:absolute;top:14px;inset-inline-end:16px;width:auto;padding:7px 13px;background:#f4f0e5;color:var(--green);border:1px solid var(--gold);font:600 14px sans-serif}.hero{position:relative}.ayah-text{direction:rtl;text-align:justify}.tafsir{direction:rtl;text-align:right}body.english{font-family:Arial,Helvetica,sans-serif}body.english .tafsir{direction:ltr;text-align:left;border-right:0;border-left:3px solid var(--gold)}body.english .ayah-text{direction:rtl;text-align:right}
 :root{--green:#123d32;--green2:#1d5b49;--gold:#c6a45b;--paper:#fbf8ef;--ink:#26352f;--muted:#748078;--line:#e8e1d1}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
 header{background:radial-gradient(circle at 50% 0,#28664f 0,#123d32 58%,#0b2923 100%);color:#fff;padding:30px 18px 34px;text-align:center;border-bottom:4px solid var(--gold)}
@@ -30,11 +31,11 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 </style>
 </head>
 <body>
-<header><div class="brand">✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦</div><div class="hero"><h1>سُورَةُ الْبَقَرَة</h1><p>النص العثماني الإلكتروني • رواية حفص عن عاصم • التفسير الميسر</p><p>• صدقة جارية • </p></div></header>
+<header><button id="languageToggle" class="language-switch" type="button" aria-label="Switch language">English</button><div class="brand">✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦</div><div class="hero"><h1>سُورَةُ الْبَقَرَة</h1><p>النص العثماني الإلكتروني • رواية حفص عن عاصم • التفسير الميسر</p><p>• صدقة جارية • </p></div></header>
 <main>
 <section class="panel" id="tafsir-othman-series" aria-labelledby="tafsir-othman-title">
-<h2 id="tafsir-othman-title">تفسير سورة البقرة كاملاً — الشيخ عثمان الخميس (ترجمة إنجليزية)</h2>
-<p class="small">سلسلة تفسير سورة البقرة للشيخ عثمان الخميس مع ترجمة إنجليزية. اختر الدروس من قائمة التشغيل داخل المشغل، أو افتح القائمة مباشرة على YouTube.</p>
+<h2 id="tafsir-othman-title" data-i18n="othmanTitle">تفسير سورة البقرة كاملاً — الشيخ عثمان الخميس (ترجمة إنجليزية)</h2>
+<p class="small" data-i18n="othmanDesc">سلسلة تفسير سورة البقرة للشيخ عثمان الخميس مع ترجمة إنجليزية. اختر الدروس من قائمة التشغيل داخل المشغل، أو افتح القائمة مباشرة على YouTube.</p>
 <div class="video-playlist">
 <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLNQ4e5_fAoQfZ23YOc2tRN0D_SP1Lq2VX" title="Complete Tafsir of Surah Al-Baqarah by Sheikh Othman Al-Khamees — English subtitles" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
@@ -42,8 +43,8 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <p class="small">يتم تشغيل الفيديوهات من YouTube مباشرة؛ لا يتم تنزيلها أو إعادة استضافتها على هذا الموقع.</p>
 </section>
 <section class="panel" id="tafsir-taimiyyah-zubair" aria-labelledby="tafsir-taimiyyah-title">
-<h2 id="tafsir-taimiyyah-title">تفسير سورة البقرة — الأستاذة تيمية زبير</h2>
-<p class="small">جميع حلقات قائمة التشغيل «02 - Surah Al Baqarah - Quran Tafseer - Taimiyyah Zubair Binte Dr Farhat Hashmi» من قناة Islamic Institute، مع الحفاظ على ترتيبها الأصلي. اختر أي حلقة من قائمة التشغيل داخل المشغل.</p>
+<h2 id="tafsir-taimiyyah-title" data-i18n="taimiyyahTitle">تفسير سورة البقرة — الأستاذة تيمية زبير</h2>
+<p class="small" data-i18n="taimiyyahDesc">جميع حلقات قائمة التشغيل «02 - Surah Al Baqarah - Quran Tafseer - Taimiyyah Zubair Binte Dr Farhat Hashmi» من قناة Islamic Institute، مع الحفاظ على ترتيبها الأصلي. اختر أي حلقة من قائمة التشغيل داخل المشغل.</p>
 <div class="video-playlist">
 <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLcnBT7aTS__8UqibKAsQWp8-m57hqFQGP" title="Surah Al-Baqarah Tafsir by Taimiyyah Zubair — Islamic Institute playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
@@ -51,29 +52,101 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <p class="small">يتم تشغيل الفيديوهات من YouTube مباشرة؛ لا يتم تنزيلها أو إعادة استضافتها على هذا الموقع.</p>
 </section>
 <section class="panel">
-<h2>مشغل التلاوة</h2>
+<h2 data-i18n="playerTitle">مشغل التلاوة</h2>
 <div class="controls">
-<div><label for="reciter">اختر القارئ المصري أو العربي</label><select id="reciter"><option>جارٍ تحميل القراء...</option></select></div>
-<div><label for="repeat">عدد تكرار الآية</label><select id="repeat"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">3 مرات</option><option value="5">5 مرات</option><option value="10">10 مرات</option><option value="0">حتى الإيقاف</option></select></div>
-<div><label for="jump">الانتقال إلى آية</label><input id="jump" type="number" min="1" max="286" placeholder="رقم الآية"></div>
-<div><button id="go">انتقال إلى الآية</button></div>
+<div><label for="reciter" data-i18n="reciterLabel">اختر القارئ المصري أو العربي</label><select id="reciter"><option>جارٍ تحميل القراء...</option></select></div>
+<div><label for="repeat" data-i18n="repeatLabel">عدد تكرار الآية</label><select id="repeat"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">3 مرات</option><option value="5">5 مرات</option><option value="10">10 مرات</option><option value="0">حتى الإيقاف</option></select></div>
+<div><label for="jump" data-i18n="jumpLabel">الانتقال إلى آية</label><input id="jump" type="number" min="1" max="286" placeholder="رقم الآية"></div>
+<div><button id="go" data-i18n="go">انتقال إلى الآية</button></div>
 </div>
 <div class="player">
-<button id="playAll">▶ تشغيل السورة كاملة</button><button class="secondary" id="pause">Ⅱ إيقاف مؤقت</button><button class="secondary" id="stop">■ إيقاف</button><button class="secondary" id="prev">السابق</button><button class="secondary" id="next">التالي</button>
+<button id="playAll" data-i18n="playAll">▶ تشغيل السورة كاملة</button><button class="secondary" id="pause" data-i18n="pause">Ⅱ إيقاف مؤقت</button><button class="secondary" id="stop" data-i18n="stop">■ إيقاف</button><button class="secondary" id="prev" data-i18n="prev">السابق</button><button class="secondary" id="next" data-i18n="next">التالي</button>
 <audio id="audio" controls preload="metadata"></audio>
 </div>
-<a id="downloadMp3" class="download" href="#" target="_blank" rel="noopener" aria-disabled="true">⬇ فتح ملف سورة البقرة MP3</a>
+<a id="downloadMp3" class="download" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="download">⬇ فتح ملف سورة البقرة MP3</a>
 <div class="status" id="playerStatus">اختر قارئاً. لا يعمل تشغيل الآية منفردة أو تكرارها إلا إذا توفرت توقيتات كاملة وموثقة لذلك التسجيل؛ أما تشغيل السورة كاملة فيعتمد على رابط الملف.</div>
 </section>
 <section class="panel">
-<h2>آيات سورة البقرة والتفسير الميسر</h2>
+<h2 data-i18n="versesTitle">آيات سورة البقرة والتفسير الميسر</h2>
 <div class="small" id="loadNote">يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.</div>
-<div class="searchbar"><input id="search" type="search" placeholder="ابحث في آيات السورة..."></div>
+<div class="searchbar"><input id="search" type="search" placeholder="ابحث في آيات السورة..." data-i18n-placeholder="searchPlaceholder"></div>
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="verses"><p class="status">جارٍ تحميل آيات سورة البقرة...</p></div>
 </section>
 </main>
 <script>
+
+const translations = {
+ en: {
+  brand:'✦ IN THE NAME OF ALLAH, THE MOST MERCIFUL ✦',
+  title:'SURAH AL-BAQARAH',
+  subtitle:'Uthmani Quran text • Hafs narration • Simplified Tafsir',
+  dedication:'• Ongoing charity •',
+  othmanTitle:'Complete Tafsir of Surah Al-Baqarah — Sheikh Othman Al-Khamees (English subtitles)',
+  othmanDesc:'A series explaining Surah Al-Baqarah by Sheikh Othman Al-Khamees, with English subtitles. Choose a lesson from the playlist or open it directly on YouTube.',
+  taimiyyahTitle:'Tafsir of Surah Al-Baqarah — Taimiyyah Zubair',
+  taimiyyahDesc:'All episodes from the Islamic Institute playlist, in their original order. Choose an episode from the playlist player.',
+  playerTitle:'Recitation player', reciterLabel:'Choose an Egyptian or Arab reciter',
+  repeatLabel:'Ayah repetition', jumpLabel:'Go to ayah', go:'Go to ayah',
+  playAll:'▶ Play entire surah', pause:'Ⅱ Pause', stop:'■ Stop', prev:'Previous', next:'Next',
+  download:'⬇ Open Surah Al-Baqarah MP3', versesTitle:'Surah Al-Baqarah verses and Tafsir',
+  searchPlaceholder:'Search the verses of the surah…',
+  playlistLink1:'Open playlist on YouTube', playlistLink2:'Open playlist on YouTube',
+  sourceNote:'Videos are streamed directly from YouTube; they are not downloaded or re-hosted on this website.',
+  loadNote:'Loading the Quran text and simplified Tafsir. Select “Simplified Tafsir” below an ayah to view its explanation.',
+  bismillah:'In the name of Allah, the Most Merciful, the Especially Merciful',
+  one:'Once', two:'Twice', three:'3 times', five:'5 times', ten:'10 times', until:'Until stopped',
+  tafsirButton:'Simplified Tafsir', listenButton:'▶ Listen to ayah',
+  languageButton:'العربية',
+  apiFail:'Unable to load the Quran text. No unverified text has been displayed. Check your connection and reload.',
+  tafsirFail:'The Quran text loaded, but the simplified Tafsir could not be loaded.',
+  searchEmpty:'No matching verses found.',
+  noTafsir:'The explanation for this ayah is not currently available. Check your connection and reload.',
+  chooseReciter:'Please choose a reciter first.',
+  noTiming:'Complete verified timings are not available for this reciter. Ayah playback has not started to avoid playing an incorrect segment. Choose another reciter with timings or play the entire surah.',
+  wholePlaying:'Playing the complete Surah Al-Baqarah — ',
+  ended:'Surah Al-Baqarah recitation has ended.',
+  stopped:'Recitation stopped.',
+  invalidAyah:'Enter an ayah number from 1 to 286.',
+  loadRecitersFail:'Unable to load the reciter list. Check the MP3Quran service and reload.',
+  audioFail:'Unable to load the recitation from this server. Try another reciter or open the MP3 link directly.',
+  audioTap:'Playback could not start automatically; press play in the audio player.',
+  ayahDone:'Ayah playback finished. Use Previous or Next to continue.',
+  wholeOnly:'Only full-surah playback is available for this reciter because complete ayah timings are unavailable.',
+  reciterChosen:'Selected reciter: ',
+  timingReady:'Ayah timings are listed for this recitation; please verify playback.',
+  timingIndex:'Ayah timings are listed in the index',
+  fullRecitation:'Full recitation'
+ },
+ ar: {
+  languageButton:'English'
+ }
+};
+let currentLanguage='ar';
+function applyLanguage(lang){
+ currentLanguage=lang;
+ const en=lang==='en', t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=en?'ltr':'rtl';
+ document.body.classList.toggle('english',en);
+ const set=(sel,value)=>{const el=document.querySelector(sel);if(el)el.textContent=value};
+ if(en){
+  set('.brand',t.brand);set('.hero h1',t.title);
+  const ps=document.querySelectorAll('.hero p');if(ps[0])ps[0].textContent=t.subtitle;if(ps[1])ps[1].textContent=t.dedication;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key]});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(t[key])el.placeholder=t[key]});
+  const options=document.querySelectorAll('#repeat option');['one','two','three','five','ten','until'].forEach((key,i)=>{if(options[i])options[i].textContent=t[key]});
+  const links=document.querySelectorAll('.playlist-link');links.forEach(el=>el.textContent=t.playlistLink1);
+  document.querySelectorAll('.video-playlist + .playlist-link').forEach(el=>el.textContent=t.playlistLink1);
+  const smalls=document.querySelectorAll('.video-playlist + .playlist-link + .small');smalls.forEach(el=>el.textContent=t.sourceNote);
+  const b=document.querySelector('.bismillah');if(b)b.textContent=t.bismillah;
+  const note=document.getElementById('loadNote');if(note)note.textContent=t.loadNote;
+  const toggle=document.getElementById('languageToggle');toggle.textContent=t.languageButton;
+ }else{
+  location.reload();
+ }
+}
+
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
 let verses=[],tafsirVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0;
@@ -109,8 +182,8 @@ function renderVerses(filter=''){
   const text=document.createElement('div');text.className='ayah-text';text.textContent=v.text;
   const actions=document.createElement('div');actions.className='ayah-actions';
   const num=document.createElement('span');num.className='num';num.textContent=v.numberInSurah;
-  const listen=document.createElement('button');listen.className='secondary';listen.textContent='▶ استمع للآية';listen.onclick=()=>playAyah(v.numberInSurah);
-  const tafsirBtn=document.createElement('button');tafsirBtn.className='secondary';tafsirBtn.textContent='التفسير الميسر';
+  const listen=document.createElement('button');listen.className='secondary';listen.textContent=currentLanguage==='en'?translations.en.listenButton:'▶ استمع للآية';listen.onclick=()=>playAyah(v.numberInSurah);
+  const tafsirBtn=document.createElement('button');tafsirBtn.className='secondary';tafsirBtn.textContent=currentLanguage==='en'?translations.en.tafsirButton:'التفسير الميسر';
   const tafsir=document.createElement('div');tafsir.className='tafsir';
   tafsirBtn.onclick=()=>toggleTafsir(v.numberInSurah,tafsir);
   actions.append(num,listen,tafsirBtn);el.append(text,actions,tafsir);versesBox.appendChild(el);
@@ -212,6 +285,7 @@ document.getElementById('repeat').onchange=e=>repeatCount=Number(e.target.value)
 document.getElementById('search').oninput=e=>renderVerses(e.target.value.trim());
 audio.onended=()=>{if(mode==='whole')status('انتهت تلاوة سورة البقرة.')};
 audio.onerror=()=>status('تعذر تحميل ملف التلاوة من الخادم المختار. جرّب قارئاً آخر أو افتح رابط MP3 مباشرة.');
+document.getElementById('languageToggle').onclick=()=>applyLanguage(currentLanguage==='ar'?'en':'ar');
 loadVerses();loadReciters();
 </script>
 </body></html>
