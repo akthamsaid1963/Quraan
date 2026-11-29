@@ -158,14 +158,14 @@ const narrationNameOverrides = {
 function transliterateArabicName(value){
  const original=String(value||'').trim();
  if(!original)return original;
- const compact=original.replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/\\s+/g,' ').trim();
+ const compact=original.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim();
  if(reciterNameOverrides[compact])return reciterNameOverrides[compact];
  if(narrationNameOverrides[compact])return narrationNameOverrides[compact];
  const map={'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ؤ':'w','ئ':'y','پ':'p','چ':'ch','ڤ':'v','گ':'g'};
  let result='';
  for(const ch of compact)result+=map[ch]!==undefined?map[ch]:ch;
- result=result.replace(/(^|\\s)al(?=[a-z])/gi,'$1Al').replace(/\\s+/g,' ').trim();
- return result.replace(/(^|\\s)([a-z])/g,(_,space,letter)=>space+letter.toUpperCase());
+ result=result.replace(/(^|\s)al(?=[a-z])/gi,'$1Al').replace(/\s+/g,' ').trim();
+ return result.replace(/(^|\s)([a-z])/g,(_,space,letter)=>space+letter.toUpperCase());
 }
 function displayedRecitationName(item){
  if(currentLanguage!=='en')return item.name;
