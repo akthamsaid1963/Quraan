@@ -142,6 +142,7 @@ function applyLanguage(lang){
   const b=document.querySelector('.bismillah');if(b)b.textContent=t.bismillah;
   const note=document.getElementById('loadNote');if(note)note.textContent=t.loadNote;const ps=document.querySelectorAll('#tafsir-othman-series > .small, #tafsir-taimiyyah-zubair > .small');if(ps[1])ps[1].textContent=t.sourceNote;
   const toggle=document.getElementById('languageToggle');toggle.textContent=t.languageButton;
+  if(verses.length)renderVerses(document.getElementById('search').value.trim());
  }else{
   location.reload();
  }
