@@ -143,7 +143,7 @@ function applyLanguage(lang){
   document.querySelectorAll('.video-playlist + .playlist-link').forEach(el=>el.textContent=t.playlistLink1);
   const smalls=document.querySelectorAll('.video-playlist + .playlist-link + .small');smalls.forEach(el=>el.textContent=t.sourceNote);
   const b=document.querySelector('.bismillah');if(b)b.textContent=t.bismillah;
-  const note=document.getElementById('loadNote');if(note)note.textContent=t.loadNote;const ps=document.querySelectorAll('#tafsir-othman-series > .small, #tafsir-taimiyyah-zubair > .small');if(ps[1])ps[1].textContent=t.sourceNote;
+  const note=document.getElementById('loadNote');if(note)note.textContent=verses.length?(englishVerses.length===286?'English meanings are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains available in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):t.loadNote;const ps=document.querySelectorAll('#tafsir-othman-series > .small, #tafsir-taimiyyah-zubair > .small');if(ps[1])ps[1].textContent=t.sourceNote;
   const toggle=document.getElementById('languageToggle');toggle.textContent=t.languageButton;
   if(verses.length)renderVerses(document.getElementById('search').value.trim());
  }else{
