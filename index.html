@@ -130,8 +130,9 @@ const translations = {
   languageButton:'English'
  }
 };
-let currentLanguage='ar';
-try{if(localStorage.getItem('quran-language')==='en')currentLanguage='en'}catch(e){}
+let currentLanguage='en';
+// Use a versioned preference key so an old saved Arabic setting does not override the new English default.
+try{const savedLanguage=localStorage.getItem('quran-language-v2');if(savedLanguage==='ar'||savedLanguage==='en')currentLanguage=savedLanguage}catch(e){}
 // Display Arabic reciter and narration names in Latin-script English when English is selected.
 const reciterNameOverrides = {
  'عبدالباسط عبدالصمد':'Abdul Basit Abdus Samad','عبد الباسط عبد الصمد':'Abdul Basit Abdus Samad',
@@ -173,7 +174,7 @@ function displayedRecitationName(item){
 }
 function applyLanguage(lang){
  currentLanguage=lang;
- try{localStorage.setItem('quran-language',lang)}catch(e){}
+ try{localStorage.setItem('quran-language-v2',lang)}catch(e){}
  const en=lang==='en', t=translations.en;
  document.documentElement.lang=lang;
  document.documentElement.dir=en?'ltr':'rtl';
