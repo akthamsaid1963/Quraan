@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://api.alquran.cloud">
 <link rel="preconnect" href="https://www.mp3quran.net">
 <style>
-.language-switch{position:absolute;top:14px;inset-inline-end:16px;width:auto;padding:7px 13px;background:#f4f0e5;color:var(--green);border:1px solid var(--gold);font:600 14px sans-serif}.hero{position:relative}.ayah-text{direction:rtl;text-align:justify}.tafsir{direction:rtl;text-align:right}body.english{font-family:Arial,Helvetica,sans-serif}body.english .tafsir{direction:rtl;text-align:right;border-right:3px solid var(--gold);border-left:0}body.english .ayah-text{direction:rtl;text-align:right}
+.language-switch{position:absolute;top:14px;inset-inline-end:16px;width:auto;padding:7px 13px;background:#f4f0e5;color:var(--green);border:1px solid var(--gold);font:600 14px sans-serif}.hero{position:relative}.ayah-text{direction:rtl;text-align:justify}.tafsir{direction:rtl;text-align:right}body.english{font-family:Arial,Helvetica,sans-serif}body.english .tafsir{direction:ltr;text-align:left;border-left:3px solid var(--gold);border-right:0}body.english .ayah-text{direction:rtl;text-align:right}
 :root{--green:#123d32;--green2:#1d5b49;--gold:#c6a45b;--paper:#fbf8ef;--ink:#26352f;--muted:#748078;--line:#e8e1d1}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
 header{position:relative;background:radial-gradient(circle at 50% 0,#28664f 0,#123d32 58%,#0b2923 100%);color:#fff;padding:30px 18px 34px;text-align:center;border-bottom:4px solid var(--gold)}
@@ -98,9 +98,9 @@ const translations = {
   loadNote:'Loading the Quran text and simplified Tafsir. Select “Simplified Tafsir” below an ayah to view its explanation.',
   bismillah:'In the name of Allah, the Most Merciful, the Especially Merciful',
   one:'Once', two:'Twice', three:'3 times', five:'5 times', ten:'10 times', until:'Until stopped',
-  tafsirButton:'Simplified Tafsir (Arabic)', listenButton:'▶ Listen to ayah',
+  tafsirButton:'English Al-Mukhtasar Tafsir', listenButton:'▶ Listen to ayah',
   noResults:'No matching verses found. Try searching the Arabic verse or its English meaning.',
-  tafsirLoading:'Loading the Arabic simplified Tafsir…', tafsirUnavailable:'The Arabic explanation for this ayah is not currently available. Please check your connection and reload.',
+  tafsirLoading:'Loading English Al-Mukhtasar Tafsir…', tafsirUnavailable:'English Tafsir is not available for this ayah in this edition. The source dataset has no entry for verse 2:3.',
   englishMissing:'English meaning is unavailable for this verse right now.',
   languageButton:'العربية',
   apiFail:'Unable to load the Quran text. No unverified text has been displayed. Check your connection and reload.',
@@ -181,7 +181,7 @@ function applyLanguage(lang){
  document.body.classList.toggle('english',en);
  document.title=en?'Surah Al-Baqarah | Noor Al-Quran':'سورة البقرة | نور القرآن';
  const meta=document.querySelector('meta[name="description"]');
- if(meta)meta.content=en?'Read Surah Al-Baqarah with Arabic Quran text, English meanings, Arabic simplified Tafsir and recitations.':'موقع سورة البقرة برسم مصحف المدينة، مع التفسير الميسر وتلاوات القراء وإمكانية تحميل السورة MP3.';
+ if(meta)meta.content=en?'Read Surah Al-Baqarah with Arabic Quran text, English meanings, English Al-Mukhtasar Tafsir and recitations.':'موقع سورة البقرة برسم مصحف المدينة، مع التفسير الميسر وتلاوات القراء وإمكانية تحميل السورة MP3.';
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};
  set('.brand',en?t.brand:'✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦');
  set('.hero h1',en?t.title:'سُورَةُ الْبَقَرَة');
@@ -224,7 +224,7 @@ function applyLanguage(lang){
  const playerStatus=document.getElementById('playerStatus');if(playerStatus&&!lastStatusMessage)playerStatus.textContent=en?t.playerIntro:'اختر قارئاً. لا يعمل تشغيل الآية منفردة أو تكرارها إلا إذا توفرت توقيتات كاملة وموثقة لذلك التسجيل؛ أما تشغيل السورة كاملة فيعتمد على رابط الملف.';
  const note=document.getElementById('loadNote');
  if(note){
-  if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings (Sahih International, via AlQuran Cloud) are loaded for all 286 verses. The Arabic Quran text is shown above each translation; simplified Tafsir remains in Arabic.':'English meanings could not be loaded. Please refresh the page or try again later.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
+  if(verses.length)note.textContent=en?(englishVerses.length===286?'English meanings (Sahih International) are loaded. ':'English meanings could not be loaded. ')+(englishTafsirVerses.length===285?'English Al-Mukhtasar Tafsir is available for 285 verses; verse 2:3 is absent from the source edition.':'English Al-Mukhtasar Tafsir is not currently available; please refresh.'):'تم تحميل نص القرآن والتفسير الميسر عند توفرهما. اضغط زر التفسير أسفل الآية لعرض شرحها.';
   else note.textContent=en?t.loadNote:'يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.';
  }
  if(verses.length)renderVerses(search?search.value.trim():'');
@@ -234,7 +234,7 @@ function applyLanguage(lang){
 
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
-let verses=[],tafsirVerses=[],englishVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0,lastStatusMessage='';
+let verses=[],tafsirVerses=[],englishVerses=[],englishTafsirVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0,lastStatusMessage='';
 let favoriteAyahs=new Set(),showFavoritesOnly=false;
 try{const saved=JSON.parse(localStorage.getItem('quraan-favorite-ayahs')||'[]');if(Array.isArray(saved))favoriteAyahs=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=286));}catch(e){}
 function saveFavorites(){try{localStorage.setItem('quraan-favorite-ayahs',JSON.stringify([...favoriteAyahs]));}catch(e){status(currentLanguage==='en'?'Favorites could not be saved in this browser.':'تعذر حفظ المفضلة في هذا المتصفح.');}}
@@ -263,6 +263,14 @@ const status=message=>{
  lastStatusMessage=message;document.getElementById('playerStatus').textContent=t;
 };
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function validateEnglishMukhtasar(data){
+ if(!Array.isArray(data)||data.length!==285)throw Error('English Al-Mukhtasar dataset is incomplete');
+ const byAyah=new Map();
+ for(const item of data){const n=Number(item.ayah);if(Number(item.surah)!==2||!Number.isInteger(n)||n<1||n>286||!item.text||byAyah.has(n))throw Error('Invalid English Al-Mukhtasar entry');byAyah.set(n,item.text)}
+ const missing=Array.from({length:286},(_,i)=>i+1).filter(n=>!byAyah.has(n));
+ if(missing.length!==1||missing[0]!==3)throw Error('Unexpected missing verses in English Al-Mukhtasar');
+ return [...byAyah.entries()].map(([numberInSurah,text])=>({numberInSurah,text}));
+}
 function validateSurahEdition(result,label){
  const data=result&&result.data, ayahs=data&&data.ayahs;
  if(!data||Number(data.number)!==2||Number(data.numberOfAyahs)!==286||!Array.isArray(ayahs)||ayahs.length!==286)throw Error('بيانات '+label+' غير مكتملة أو ليست سورة البقرة ذات 286 آية');
@@ -271,8 +279,9 @@ function validateSurahEdition(result,label){
 }
 async function loadVerses(){
  // Start optional editions in parallel, but never make the Arabic Quran text wait for them.
- const tafsirPromise=getJSON(API+'/surah/2/ar.muyassar').then(result=>validateSurahEdition(result,'التفسير')).catch(()=>null);
+ const tafsirPromise=getJSON(API+'/surah/2/ar.muyassar').then(result=>validateSurahEdition(result,'التفسير العربي')).catch(()=>null);
  const englishPromise=getJSON(API+'/surah/2/en.sahih').then(result=>validateSurahEdition(result,'ترجمة المعاني الإنجليزية')).catch(()=>null);
+ const englishTafsirPromise=getJSON('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir/en-tafsir-al-mukhtasar/2.json').then(validateEnglishMukhtasar).catch(()=>null);
  try{
   const quranResult=await getJSON(API+'/surah/2/quran-uthmani');
   verses=validateSurahEdition(quranResult,'النص القرآني');
@@ -284,11 +293,12 @@ async function loadVerses(){
  // Render the verified Arabic verses immediately; translation/Tafsir latency cannot block the reader.
  renderVerses(document.getElementById('search').value.trim());
  document.getElementById('loadNote').textContent=currentLanguage==='en'?'Arabic Quran text loaded. Loading English meanings and Tafsir…':'تم تحميل نص سورة البقرة. جارٍ تحميل التفسير والترجمة الإضافية…';
- const [tafsirResult,englishResult]=await Promise.all([tafsirPromise,englishPromise]);
+ const [tafsirResult,englishResult,englishTafsirResult]=await Promise.all([tafsirPromise,englishPromise,englishTafsirPromise]);
  tafsirVerses=tafsirResult||[];
  englishVerses=englishResult||[];
+ englishTafsirVerses=englishTafsirResult||[];
  if(currentLanguage==='en'){
-  document.getElementById('loadNote').textContent=englishVerses.length===286?'English meanings loaded for all 286 verses. Simplified Tafsir remains in Arabic.':'Arabic Quran text loaded. English meanings are temporarily unavailable; please try again later.';
+  document.getElementById('loadNote').textContent=(englishVerses.length===286?'English meanings (Sahih International) loaded for all 286 verses. ':'English meanings are temporarily unavailable. ')+(englishTafsirVerses.length===285?'English Al-Mukhtasar Tafsir loaded for 285 of 286 verses; verse 2:3 is not supplied in the source.':'English Al-Mukhtasar Tafsir could not be loaded; please refresh and try again.');
  }else if(tafsirVerses.length===286){
   document.getElementById('loadNote').textContent='تم تحميل 286 آية وبيانات التفسير الميسر.';
  }else{
@@ -404,7 +414,8 @@ function playWhole(){
 function toggleTafsir(n,box){
  if(box.classList.contains('show')){box.classList.remove('show');return}
  box.classList.add('show');box.textContent=currentLanguage==='en'?translations.en.tafsirLoading:'جارٍ تحميل التفسير...';
- const v=tafsirVerses.find(x=>Number(x.numberInSurah)===n);
+ const source=currentLanguage==='en'?englishTafsirVerses:tafsirVerses;
+ const v=source.find(x=>Number(x.numberInSurah)===n);
  box.textContent=v&&v.text?v.text:(currentLanguage==='en'?translations.en.tafsirUnavailable:'لم يتوفر تفسير هذه الآية حالياً. تحقق من الاتصال ثم أعد تحميل الصفحة.');
 }
 document.getElementById('playAll').onclick=()=>playWhole();
