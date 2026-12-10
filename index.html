@@ -35,7 +35,7 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <body>
 <header><button id="languageToggle" class="language-switch" type="button" aria-label="Switch language">English</button><div class="brand">✦ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ✦</div><div class="hero"><h1>سُورَةُ الْبَقَرَة</h1><p>النص العثماني الإلكتروني • رواية حفص عن عاصم • التفسير الميسر</p><p>• قال رسول الله صلى الله عليه وسلم 
 
-اقْرَءُوا سُورَةَ الْبَقَرَةِ؛ فَإِنَّ أَخْذَهَا بَرَكَةٌ، وَتَرْكَهَا حَسْرَةٌ، وَلَا تَسْتَطِيعُهَا الْبَطَلَةُ• </p></div><a class="asbab-link" href="asbab-al-nuzul.html">أسباب النزول | Reasons for Revelation</a></header>
+اقْرَءُوا سُورَةَ الْبَقَرَةِ؛ فَإِنَّ أَخْذَهَا بَرَكَةٌ، وَتَرْكَهَا حَسْرَةٌ، وَلَا تَسْتَطِيعُهَا الْبَطَلَةُ• </p></div><a class="asbab-link" href="#asbab-study">أسباب النزول | Reasons for Revelation</a></header>
 <main>
 <section class="panel" id="tafsir-othman-series" aria-labelledby="tafsir-othman-title">
 <h2 id="tafsir-othman-title" data-i18n="othmanTitle">تفسير سورة البقرة كاملاً — الشيخ عثمان الخميس (ترجمة إنجليزية)</h2>
@@ -77,6 +77,73 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div id="verses"><p class="status">جارٍ تحميل آيات سورة البقرة...</p></div>
 </section>
+
+<section class="panel" id="asbab-study" aria-labelledby="asbab-study-heading">
+<style>
+#asbab-study :root{--green:#123d32;--green2:#1d5b49;--gold:#c6a45b;--paper:#fbf8ef;--ink:#26352f;--muted:#748078;--line:#e8e1d1}
+#asbab-study *{box-sizing:border-box}
+#asbab-study body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
+#asbab-study header{background:radial-gradient(circle at 50% 0,#28664f 0,#123d32 58%,#0b2923 100%);color:#fff;text-align:center;padding:30px 16px 28px;border-bottom:4px solid var(--gold)}
+#asbab-study header h1{font-size:clamp(30px,5vw,46px);margin:8px 0}
+#asbab-study header p{color:#e2e9e3;margin:5px}
+#asbab-study a{color:var(--green2)}
+#asbab-study .back{display:inline-block;color:#f2e5c4;border:1px solid #c6a45b;border-radius:999px;padding:8px 15px;text-decoration:none;margin-top:12px}
+#asbab-study main{max-width:980px;margin:24px auto;padding:0 15px}
+#asbab-study .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0;box-shadow:0 8px 26px #30250d0a}
+#asbab-study h2{color:var(--green);margin:0 0 12px;font-size:23px}
+#asbab-study .intro{line-height:2}
+#asbab-study .notice{background:#f8f3e5;border-right:4px solid var(--gold);padding:12px 15px;border-radius:8px;line-height:1.9}
+#asbab-study .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#asbab-study .toolbar button,#asbab-study .toolbar select{font:inherit;border:1px solid #dcd5c6;border-radius:9px;padding:9px 12px;background:white;color:var(--ink)}
+#asbab-study .ayah{padding:18px 4px;border-bottom:1px solid var(--line)}
+#asbab-study .ayah:last-child{border:0}
+#asbab-study .num{display:inline-grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;color:#8b6c2f;font:13px Arial;margin-left:7px}
+#asbab-study .arabic{font-size:25px;line-height:2.1;color:#172f28;text-align:justify}
+#asbab-study .english{font:16px/1.8 Arial,sans-serif;direction:ltr;text-align:left;margin-top:7px;color:#3e5148}
+#asbab-study .reason{margin-top:12px;padding:13px 15px;background:#f8f6ef;border-right:3px solid var(--gold);border-radius:8px;line-height:2}
+#asbab-study .reason h3{margin:0 0 8px;color:var(--green);font-size:19px}
+#asbab-study .reason .en{direction:ltr;text-align:left;font:15px/1.8 Arial,sans-serif;margin-top:8px}
+#asbab-study .assessment{font-size:14px;color:#59665f;line-height:1.9;margin-top:8px}
+#asbab-study .source{font-size:13px;color:#68756e;line-height:1.8;margin-top:8px}
+#asbab-study body.english{font-family:Arial,Helvetica,sans-serif}
+#asbab-study body.english header{direction:ltr}
+#asbab-study body.english .reason{border-right:0;border-left:3px solid var(--gold)}
+#asbab-study body.english .arabic{direction:rtl;text-align:right}
+#asbab-study body.english .reason .en{text-align:left}
+#asbab-study footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:600px){.panel{padding:13px}
+#asbab-study .arabic{font-size:23px}
+#asbab-study header{border-radius:12px}#asbab-study main{max-width:none;margin:14px auto;padding:0}#asbab-study footer{padding:14px}
+</style>
+
+<section class="panel intro"><h2>منهجية الدراسة | Study Method</h2>
+<p>يعرض هذا القسم الآيات من 1 إلى 20 بالعربية والإنجليزية. وتُذكر أسباب النزول فقط عند وجود رواية تتناول سبباً أو سياقاً معيناً؛ ولا تُضاف عبارة تنفي وجود سبب نزول إلى الآيات الأخرى.</p>
+<p dir="ltr">This section presents verses 1–20 in Arabic and English. A dedicated occasion-of-revelation note appears only where a report describes a particular occasion or context. No “no specific occasion” notice is added to other verses.</p>
+<div class="notice">تنبيه علمي: ورود الرواية في كتاب من كتب أسباب النزول لا يعني صحتها تلقائياً. تُذكر درجة الرواية وحدود الاستدلال بها، ويُفرّق بين سبب النزول الخاص والتفسير العام.</div>
+<div class="toolbar" style="margin-top:14px"><label for="asbab-language">Language / اللغة</label><select id="asbab-language"><option value="both">العربية + English</option><option value="ar">العربية</option><option value="en">English</option></select></div>
+</section>
+<section class="panel"><h2>الآيات 1–20 | Verses 1–20</h2><div id="asbab-verses"><p>جارٍ تحميل الآيات… Loading verses…</p></div></section>
+<section class="panel"><h2>المراجع الأساسية | Principal Classical References</h2>
+<ul><li>الواحدي، <i>أسباب النزول</i>، عند تفسير الآيات 6 و14.</li><li>الطبري، <i>جامع البيان عن تأويل آي القرآن</i>، تفسير سورة البقرة.</li><li>ابن كثير، <i>تفسير القرآن العظيم</i>، تفسير سورة البقرة.</li><li>السيوطي، <i>لباب النقول في أسباب النزول</i>، مع مقابلة الروايات بأصولها وأسانيدها.</li></ul>
+<p class="source">ملاحظة توثيقية: ينبغي مراجعة أرقام الصفحات بحسب الطبعة المعتمدة؛ لذلك أُحيل هنا إلى السورة والآية بدلاً من اختلاق أرقام صفحات موحّدة.</p>
+</section>
+</section>
+<script>
+
+const reports={
+6:{ar:'ذكر الواحدي في سبب نزول هذه الآية أقوالاً متعددة؛ فنقل عن الضحاك أنها نزلت في أبي جهل وبعض أهل بيته، ونقل عن الكلبي أنها في اليهود. وهذه أقوال تفسيرية منقولة وليست رواية صحيحة متفقاً عليها تثبت حادثة بعينها.',en:'Al-Wahidi transmits more than one identification: a report attributed to al-Dahhak associates the verse with Abu Jahl and some of his household, while a report attributed to al-Kalbi associates it with Jews. These are transmitted interpretations, not mutually corroborating sound reports establishing one definite incident.',assessment:'التقييم العلمي: لا يصح الجزم بأن الآية نزلت في شخص أو جماعة بعينها اعتماداً على هذه النقول وحدها. والأحوط عرضها بوصفها أقوالاً منقولة مع بقاء دلالة الآية عامة في وصف الإصرار على الكفر. وتحتاج أسانيد هذه الأقوال إلى فحص مستقل بحسب طرقها.',assessmentEn:'Academic assessment: These reports alone do not justify stating with certainty that the verse was revealed about one named person or group. They should be presented as transmitted opinions; the verse’s broader wording describes persistent disbelief. Each chain requires individual evaluation.',source:'الواحدي، أسباب النزول، عند البقرة: 6؛ الطبري، جامع البيان، تفسير البقرة: 6.'},
+14:{ar:'روى الواحدي خبراً يربط الآية بعبد الله بن أُبيّ وأصحابه، وفيه إظهارهم الإيمان أمام المؤمنين ثم قولهم لأصحابهم إنهم كانوا مستهزئين. وتَرِد القصة في سياق تفسير ازدواجية المنافقين.',en:'Al-Wahidi transmits a report connecting the verse with Abdullah ibn Ubayy and his companions. In the account, they profess faith when meeting believers, then tell their own associates that they were only mocking. The report illustrates the verse’s theme of hypocrisy.',assessment:'التقييم الحديثي: الطريق المذكور في رواية الواحدي يمر بمحمد بن مروان السدي الصغير، عن الكلبي، عن أبي صالح، عن ابن عباس؛ وهو إسناد شديد الضعف عند نقاد الحديث. لذلك لا تثبت به تفاصيل القصة تاريخياً، وإن كان المعنى العام للآية ثابتاً من نصها وسياقها.',assessmentEn:'Hadith assessment: The chain cited in Al-Wahidi runs through Muhammad ibn Marwan al-Suddi al-Saghir, from al-Kalbi, from Abu Salih, from Ibn Abbas. Hadith critics regard this route as severely weak. It therefore cannot securely establish the story’s historical details, although the verse’s general meaning is clear from its wording and context.',source:'الواحدي، أسباب النزول، عند البقرة: 14؛ ويُنظر في نقد رجال الإسناد وطرق التفسير.'}
+};
+const fallbackArabic=[
+'الٓمٓ','ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ','الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ','وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ','أُولَٰئِكَ عَلَىٰ هُدًى مِنْ رَبِّهِمْ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ','إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ أَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُونَ','خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ','وَمِنَ النَّاسِ مَنْ يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ وَمَا هُمْ بِمُؤْمِنِينَ','يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ وَمَا يَشْعُرُونَ','فِي قُلُوبِهِمْ مَرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ','وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ','أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِنْ لَا يَشْعُرُونَ','وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِنْ لَا يَعْلَمُونَ','وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ','اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ','أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَىٰ فَمَا رَبِحَتْ تِجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ','مَثَلُهُمْ كَمَثَلِ الَّذِي اسْتَوْقَدَ نَارًا فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ ذَهَبَ اللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِي ظُلُمَاتٍ لَا يُبْصِرُونَ','صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ','أَوْ كَصَيِّبٍ مِنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ مِنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ','يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ كُلَّمَا أَضَاءَ لَهُمْ مَشَوْا فِيهِ وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا وَلَوْ شَاءَ اللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ'];
+const englishFallback=['Alif, Lam, Meem.','This is the Book about which there is no doubt, a guidance for those conscious of Allah.','Who believe in the unseen, establish prayer, and spend out of what We have provided for them.','And who believe in what has been revealed to you, and what was revealed before you, and of the Hereafter they are certain.','Those are upon guidance from their Lord, and it is those who are successful.','Indeed, those who disbelieve—it is all the same for them whether you warn them or do not warn them—they will not believe.','Allah has set a seal upon their hearts and upon their hearing, and over their vision is a veil. And for them is a great punishment.','And of the people are some who say, “We believe in Allah and the Last Day,” but they are not believers.','They think to deceive Allah and those who believe, but they deceive not except themselves and perceive it not.','In their hearts is disease, so Allah has increased their disease; and for them is a painful punishment because they used to lie.','And when it is said to them, “Do not cause corruption on the earth,” they say, “We are but reformers.”','Unquestionably, it is they who are the corrupters, but they perceive it not.','And when it is said to them, “Believe as the people have believed,” they say, “Should we believe as the foolish have believed?” Unquestionably, it is they who are the foolish, but they know it not.','And when they meet those who believe, they say, “We believe”; but when they are alone with their devils, they say, “Indeed, we are with you; we were only mockers.”','Allah mocks them and prolongs them in their transgression while they wander blindly.','Those are the ones who have purchased error in exchange for guidance, so their transaction has brought no profit, nor were they guided.','Their example is that of one who kindled a fire, but when it illuminated what was around him, Allah took away their light and left them in darkness, unable to see.','Deaf, dumb and blind—so they will not return.','Or like a rainstorm from the sky within which is darkness, thunder and lightning. They put their fingers in their ears against the thunderclaps in fear of death. And Allah is encompassing of the disbelievers.','The lightning almost snatches away their sight. Every time it lights the way for them, they walk therein; but when darkness comes over them, they stand still. And if Allah had willed, He could have taken away their hearing and their sight. Indeed, Allah is over all things competent.'];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+let verses=fallbackArabic.map((a,i)=>({number:i+1,text:a,translation:englishFallback[i]}));
+async function load(){try{const [a,e]=await Promise.all([fetch('https://api.alquran.cloud/v1/surah/2/quran-uthmani'),fetch('https://api.alquran.cloud/v1/surah/2/en.sahih')]);if(a.ok&&e.ok){const aj=await a.json(),ej=await e.json();verses=aj.data.ayahs.map((v,i)=>({number:v.numberInSurah,text:v.text,translation:ej.data.ayahs[i].text})).slice(0,20)}}catch(err){}render()}
+function render(){const lang=document.getElementById('asbab-language').value;document.getElementById('asbab-verses').innerHTML=verses.map(v=>{const r=reports[v.number];return '<article class="ayah"><div><span class="num">'+v.number+'</span></div><div class="arabic">'+esc(v.text)+'</div>'+(lang!=='ar'?'<div class="english">'+esc(v.translation)+'</div>':'')+(r?'<div class="reason"><h3>سبب النزول | Occasion of Revelation</h3>'+(lang!=='en'?'<div>'+esc(r.ar)+'</div>':'')+(lang!=='ar'?'<div class="en">'+esc(r.en)+'</div>':'')+'<div class="assessment">'+(lang!=='en'?'<b>التقييم العلمي:</b> '+esc(r.assessment):'')+'</div><div class="assessment" dir="ltr">'+(lang!=='ar'?'<b>Academic assessment:</b> '+esc(r.assessmentEn):'')+'</div><div class="source"><b>المصادر | Sources:</b> '+esc(r.source)+'</div></div>':'')+'</article>'}).join('')}
+document.getElementById('asbab-language').addEventListener('change',e=>{document.body.classList.toggle('english',e.target.value==='en');render()});load();
+
+</script>
 </main>
 <script>
 
