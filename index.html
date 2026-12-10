@@ -190,10 +190,25 @@ async function loadTajweed(){
   note.textContent='تعذر تحميل بيانات التجويد الملوّنة الآن؛ يُعرض النص القرآني العثماني دون تلوين بدلاً من تخمين الأحكام. Tajweed annotations are temporarily unavailable; the verified Uthmani text is shown without guessed colours.';
  }
  render();
-}let verses=fallbackArabic.map((a,i)=>({number:i+1,text:a,translation:englishFallback[i]}));
-async function load(){try{const [a,e]=await Promise.all([fetch('https://api.alquran.cloud/v1/surah/2/quran-uthmani'),fetch('https://api.alquran.cloud/v1/surah/2/en.sahih')]);if(a.ok&&e.ok){const aj=await a.json(),ej=await e.json();verses=aj.data.ayahs.slice(0,286).map((v,i)=>({number:v.numberInSurah,text:v.text,translation:ej.data.ayahs[i].text}))}}catch(err){}render()}
-function render(){const lang=document.getElementById('asbab-language').value;document.getElementById('asbab-verses').innerHTML=verses.map(v=>{const r=reports[v.number];const marked=tajweedByAyah.get(v.number);const arabic=marked?'<div class="arabic tajweed-text" dir="rtl">'+parseTajweed(marked)+'</div>':'<div class="arabic" dir="rtl">'+esc(v.text)+'</div>';const reason=r?'<div class="reason"><h3>سبب النزول</h3>'+(lang!=='en'?'<div>'+esc(r.ar)+'</div>':'')+(lang!=='ar'?'<div class="en">'+esc(r.en)+'</div>':'')+'<div class="assessment">'+(lang!=='en'?'<b>التقييم العلمي:</b> '+esc(r.assessment):'')+'</div><div class="assessment" dir="ltr">'+(lang!=='ar'?'<b>Academic assessment:</b> '+esc(r.assessmentEn):'')+'</div><div class="source"><b>المصادر | Sources:</b> '+esc(r.source)+'</div></div>':'';return '<article class="ayah"><div><span class="num">'+v.number+'</span></div>'+arabic+(lang!=='ar'?'<div class="english">'+esc(v.translation)+'</div>':'')+reason+'</article>'}).join('')}
-document.getElementById('asbab-language').addEventListener('change',e=>{document.body.classList.toggle('english',e.target.value==='en');render()});load();loadTajweed();
+}let asbabVerses=[];
+let asbabLoadMessage='جارٍ تحميل جميع آيات سورة البقرة… Loading all 286 verses…';
+async function loadAsbabVerses(){
+ try{
+  const [a,e]=await Promise.all([fetch('https://api.alquran.cloud/v1/surah/2/quran-uthmani'),fetch('https://api.alquran.cloud/v1/surah/2/en.sahih')]);
+  if(!a.ok||!e.ok)throw Error('Quran API request failed');
+  const aj=await a.json(),ej=await e.json(),aa=aj&&aj.data&&aj.data.ayahs,ee=ej&&ej.data&&ej.data.ayahs;
+  if(!Array.isArray(aa)||!Array.isArray(ee)||aa.length!==286||ee.length!==286)throw Error('Expected exactly 286 ayahs');
+  asbabVerses=aa.map((v,i)=>{if(Number(v.numberInSurah)!==i+1||Number(ee[i].numberInSurah)!==i+1)throw Error('Incomplete or out-of-order ayahs');return {number:i+1,text:v.text,translation:ee[i].text}});
+  asbabLoadMessage='';
+ }catch(err){asbabVerses=[];asbabLoadMessage='تعذر تحميل الآيات الـ286 كاملة. يرجى تحديث الصفحة أو التحقق من الاتصال. The complete 286-verse text could not be loaded; please refresh or check the connection.'}
+ render();
+}
+function render(){
+ const lang=document.getElementById('asbab-language').value,target=document.getElementById('asbab-verses');
+ if(!asbabVerses.length){target.innerHTML='<p>'+esc(asbabLoadMessage)+'</p>';return}
+ target.innerHTML=asbabVerses.map(v=>{const r=reports[v.number];const marked=tajweedByAyah.get(v.number);const arabic=marked?'<div class="arabic tajweed-text" dir="rtl">'+parseTajweed(marked)+'</div>':'<div class="arabic" dir="rtl">'+esc(v.text)+'</div>';const reason=r?'<div class="reason"><h3>سبب النزول</h3>'+(lang!=='en'?'<div>'+esc(r.ar)+'</div>':'')+(lang!=='ar'?'<div class="en">'+esc(r.en)+'</div>':'')+'<div class="assessment">'+(lang!=='en'?'<b>التقييم العلمي:</b> '+esc(r.assessment):'')+'</div><div class="assessment" dir="ltr">'+(lang!=='ar'?'<b>Academic assessment:</b> '+esc(r.assessmentEn):'')+'</div><div class="source"><b>المصادر | Sources:</b> '+esc(r.source)+'</div></div>':'';return '<article class="ayah"><div><span class="num">'+v.number+'</span></div>'+arabic+(lang!=='ar'?'<div class="english">'+esc(v.translation)+'</div>':'')+reason+'</article>'}).join('');
+}
+document.getElementById('asbab-language').addEventListener('change',e=>{document.body.classList.toggle('english',e.target.value==='en');render()});loadAsbabVerses();loadTajweed();
 
 </script>
 </main>
