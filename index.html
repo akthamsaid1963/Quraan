@@ -22,7 +22,19 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 .status{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.8}.download{display:inline-block;width:auto;text-decoration:none;padding:9px 14px;border-radius:10px;margin-top:10px;background:#f4f0e5;color:var(--green);border:1px solid var(--line)}
 .bismillah{text-align:center;font-size:29px;color:var(--green);padding:8px 0 18px}.small{font-size:13px;color:var(--muted);line-height:1.8}
 .ayah{padding:21px 8px;border-bottom:1px solid var(--line);scroll-margin:20px}.ayah:last-child{border:0}.ayah.active{background:#f5f0e2;border-radius:12px;outline:1px solid #dfcca0}
-.ayah-text{font-size:clamp(24px,3.2vw,33px);line-height:2.15;text-align:justify;color:#172f28}.ayah-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.ayah-text{font-size:clamp(24px,3.2vw,33px);line-height:2.15;text-align:justify;color:#172f28}
+.tajweed-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 14px;margin:12px 0 18px;background:#fbf8ef;border:1px solid var(--line);border-radius:12px;line-height:1.9}
+.tajweed-legend-title{width:100%;font-size:14px;font-weight:700;color:var(--green)}
+.tajweed-key{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.tajweed-swatch{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--tajweed-color);flex:0 0 11px}
+.tajweed-rule{font-weight:600}
+.tajweed-ghunnah{color:#d62828}.tajweed-ikhafa,.tajweed-ikhafa_shafawi{color:#1677c8}
+.tajweed-idgham_ghunnah,.tajweed-idgham_shafawi,.tajweed-idgham_mutajanisayn{color:#07845b}
+.tajweed-idgham_wo_ghunnah{color:#8a4bb5}.tajweed-iqlab{color:#c04c91}
+.tajweed-qalaqah{color:#d97706}.tajweed-madda_normal,.tajweed-madda_permissible{color:#7654c5}
+.tajweed-madda_necessary,.tajweed-madda_obligatory{color:#b45309}
+.tajweed-ham_wasl,.tajweed-laam_shamsiyah,.tajweed-slnt{color:#66736d}
+.ayah-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
 .num{display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid var(--gold);border-radius:50%;color:#8b6c2f;font:14px sans-serif;flex-shrink:0}
 .ayah-actions button{width:auto;font-size:13px;padding:7px 12px}.tafsir{display:none;background:#f8f6ef;border-right:3px solid var(--gold);padding:13px 15px;margin-top:12px;border-radius:8px;line-height:2;font-size:18px;white-space:pre-wrap}.tafsir.show{display:block}
 .favorite-btn{width:38px;min-width:38px;height:38px;padding:4px;display:inline-grid;place-items:center;font:26px/1 Arial,sans-serif;color:#9a7b3c;background:#f4f0e5;border:1px solid var(--line);border-radius:10px}.favorite-btn[aria-pressed="true"]{color:#b8860b;background:#fff7dc;border-color:var(--gold)}.favorite-btn:focus-visible,#favoritesToggle:focus-visible{outline:3px solid #287d91;outline-offset:3px}.favorites-toolbar{display:flex;gap:8px;align-items:center;margin-top:8px}.favorites-toolbar button{width:auto;white-space:nowrap}.searchbar{margin:12px 0 2px}.searchbar input{width:100%}footer{text-align:center;color:var(--muted);padding:28px 15px;font-size:13px}
@@ -71,6 +83,17 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 </section>
 <section class="panel">
 <h2 data-i18n="versesTitle">آيات سورة البقرة والتفسير الميسر</h2>
+<div class="tajweed-legend" aria-label="Tajweed colour guide">
+ <div class="tajweed-legend-title">دليل ألوان التجويد / Tajweed colour guide</div>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#d62828"></i>غُنّة / Ghunnah</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#1677c8"></i>إخفاء / Ikhfa</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#07845b"></i>إدغام / Idgham</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#c04c91"></i>إقلاب / Iqlab</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#d97706"></i>قلقلة / Qalqalah</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#7654c5"></i>مدّ / Madd</span>
+ <span class="tajweed-key"><i class="tajweed-swatch" style="--tajweed-color:#66736d"></i>همزة وصل / لام شمسية / سكت</span>
+ <span class="small" id="tajweedStatus" role="status" aria-live="polite">جارٍ تحميل علامات التجويد الملونة… / Loading colour-coded Tajweed…</span>
+</div>
 <div class="small" id="loadNote">يتم تحميل نص المصحف والتفسير الميسر. اضغط زر «التفسير الميسر» أسفل الآية لعرض تفسيرها المطابق.</div>
 <div class="searchbar"><input id="search" type="search" placeholder="ابحث في آيات السورة..." data-i18n-placeholder="searchPlaceholder"><div class="favorites-toolbar"><button class="secondary" id="favoritesToggle" type="button" aria-pressed="false">☆ عرض المفضلة فقط</button><span class="small" id="favoritesCount" aria-live="polite"></span></div></div>
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -237,6 +260,7 @@ function applyLanguage(lang){
 const API='https://api.alquran.cloud/v1', MP3='https://www.mp3quran.net/api/v3';
 const audio=document.getElementById('audio'), versesBox=document.getElementById('verses');
 let verses=[],tafsirVerses=[],englishVerses=[],englishTafsirVerses=[],recitations=[],selected=null,current=1,repeatCount=1,played=0,timings=[],mode='whole',segmentEnd=0,segmentStart=0,lastStatusMessage='';
+let tajweedVerses=new Map();
 let favoriteAyahs=new Set(),showFavoritesOnly=false;
 try{const saved=JSON.parse(localStorage.getItem('quraan-favorite-ayahs')||'[]');if(Array.isArray(saved))favoriteAyahs=new Set(saved.filter(n=>Number.isInteger(n)&&n>=1&&n<=286));}catch(e){}
 function saveFavorites(){try{localStorage.setItem('quraan-favorite-ayahs',JSON.stringify([...favoriteAyahs]));}catch(e){status(currentLanguage==='en'?'Favorites could not be saved in this browser.':'تعذر حفظ المفضلة في هذا المتصفح.');}}
@@ -308,6 +332,48 @@ async function loadVerses(){
  }
  renderVerses(document.getElementById('search').value.trim());
 }
+const TAJWEED_DATA_URL='https://cdn.jsdelivr.net/gh/CheeseWithSauce/TheHolyQuranJSONFormat@bba280fe5c029f050b96de904f794bde56b6fdd1/tajweedsurahs/002.json';
+const TAJWEED_CLASSES=new Set(['ghunnah','ham_wasl','idgham_ghunnah','idgham_mutajanisayn','idgham_shafawi','idgham_wo_ghunnah','ikhafa','ikhafa_shafawi','iqlab','laam_shamsiyah','madda_necessary','madda_normal','madda_obligatory','madda_permissible','qalaqah','slnt']);
+function buildTajweedFragment(markup){
+ const parsed=new DOMParser().parseFromString(String(markup||''),'text/html');
+ const fragment=document.createDocumentFragment();
+ function copySafe(source,target){
+  if(source.nodeType===Node.TEXT_NODE){target.appendChild(document.createTextNode(source.nodeValue||''));return}
+  if(source.nodeType!==Node.ELEMENT_NODE)return;
+  const tag=source.tagName.toLowerCase();
+  if(tag==='span'&&source.classList.contains('end'))return;
+  if(tag==='tajweed'){
+   const rule=(source.getAttribute('class')||'').trim();
+   const span=document.createElement('span');
+   if(TAJWEED_CLASSES.has(rule))span.className='tajweed-rule tajweed-'+rule;
+   source.childNodes.forEach(child=>copySafe(child,span));
+   target.appendChild(span);
+   return;
+  }
+  source.childNodes.forEach(child=>copySafe(child,target));
+ }
+ parsed.body.childNodes.forEach(node=>copySafe(node,fragment));
+ return fragment;
+}
+async function loadTajweedVerses(){
+ const label=document.getElementById('tajweedStatus');
+ try{
+  const data=await getJSON(TAJWEED_DATA_URL);
+  if(!data||Number(data.surah_number)!==2||Number(data.verses_count)!==286||!Array.isArray(data.verses)||data.verses.length!==286)throw Error('Incomplete Tajweed edition');
+  const next=new Map();
+  for(let i=0;i<286;i++){
+   const item=data.verses[i],expected='2:'+(i+1);
+   if(!item||item.verse_key!==expected||Number(item.ayah)!==i+1||typeof item.text_tajweed_html!=='string'||!item.text_tajweed_html)throw Error('Invalid Tajweed verse '+expected);
+   next.set(i+1,item);
+  }
+  tajweedVerses=next;
+  if(label)label.textContent='تم تحميل علامات التجويد للآيات الـ286. / Colour-coded Tajweed loaded for all 286 ayahs.';
+  if(verses.length)renderVerses(document.getElementById('search').value.trim());
+ }catch(error){
+  tajweedVerses=new Map();
+  if(label)label.textContent='تعذر تحميل علامات التجويد؛ يظهر النص القرآني الأصلي دون ألوان. / Tajweed colours are unavailable; the verified Arabic text remains visible.';
+ }
+}
 function renderVerses(filter=''){
  versesBox.innerHTML='';
  const query=filter.toLocaleLowerCase();
@@ -320,7 +386,7 @@ function renderVerses(filter=''){
  if(!list.length){versesBox.textContent=currentLanguage==='en'?translations.en.noResults:'لا توجد آيات مطابقة للبحث.';return}
  list.forEach(v=>{
   const el=document.createElement('article');el.className='ayah';el.id='ayah-'+v.numberInSurah;
-  const text=document.createElement('div');text.className='ayah-text';text.textContent=v.text;
+  const text=document.createElement('div');text.className='ayah-text';const tajweedEntry=tajweedVerses.get(Number(v.numberInSurah));if(tajweedEntry)text.appendChild(buildTajweedFragment(tajweedEntry.text_tajweed_html));else text.textContent=v.text;
   const englishMeaning=englishVerses.find(x=>Number(x.numberInSurah)===Number(v.numberInSurah));
   if(currentLanguage==='en'){const meaning=document.createElement('div');meaning.className='english-meaning';meaning.style.cssText='direction:ltr;text-align:left;font:17px/1.8 Arial,sans-serif;color:#52635b;margin-top:8px';meaning.textContent=englishMeaning?englishMeaning.text:translations.en.englishMissing;el.append(text,meaning)}else{el.append(text)}
   const actions=document.createElement('div');actions.className='ayah-actions';
@@ -434,6 +500,6 @@ audio.onerror=()=>status('تعذر تحميل ملف التلاوة من الخ�
 document.getElementById('languageToggle').onclick=()=>applyLanguage(currentLanguage==='ar'?'en':'ar');
 applyLanguage(currentLanguage);
 updateFavoritesToolbar();
-loadVerses();loadReciters();
+loadVerses();loadReciters();loadTajweedVerses();
 </script>
 </body></html>
