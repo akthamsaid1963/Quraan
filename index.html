@@ -163,7 +163,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const tajweedClasses={h:'ham_wasl',s:'slnt',l:'slnt',n:'madda_normal',p:'madda_permissible',m:'madda_necessary',q:'qlq',o:'madda_pbligatory',c:'ikhf_shfw',f:'ikhf',w:'idghm_shfw',i:'iqlb',a:'idgh_ghn',u:'idgh_w_ghn',d:'idgh_mus',b:'idgh_mus',g:'ghn'};
 let tajweedByAyah=new Map();
 function parseTajweed(text){
- const token=/\\[([a-z])(?::\\d+)?\\[([\\s\\S]*?)\\]/g;
+ const token=/\[([a-z])(?::\d+)?\[([\s\S]*?)\]/g;
  let out='',last=0,match;
  while((match=token.exec(String(text)))){
   out+=esc(text.slice(last,match.index));
