@@ -99,6 +99,25 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 #asbab-study .ayah:last-child{border:0}
 #asbab-study .num{display:inline-grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;color:#8b6c2f;font:13px Arial;margin-left:7px}
 #asbab-study .arabic{font-size:25px;line-height:2.1;color:#172f28;text-align:justify}
+#asbab-study .tajweed-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font:14px/1.8 Arial,sans-serif}
+#asbab-study .tajweed-legend span{white-space:nowrap}
+#asbab-study .tajweed-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
+#asbab-study .tajweed-note{font-size:13px;line-height:1.8;color:#68756e;margin-top:10px}
+#asbab-study .tajweed-text{font-weight:600}
+#asbab-study .tajweed-text .ham_wasl,#asbab-study .tajweed-text .slnt{color:#888}
+#asbab-study .tajweed-text .madda_normal{color:#537FFF}
+#asbab-study .tajweed-text .madda_permissible{color:#4050FF}
+#asbab-study .tajweed-text .madda_necessary{color:#000EBC}
+#asbab-study .tajweed-text .madda_pbligatory{color:#2144C1}
+#asbab-study .tajweed-text .qlq{color:#DD0008}
+#asbab-study .tajweed-text .ikhf_shfw{color:#D500B7}
+#asbab-study .tajweed-text .ikhf{color:#9400A8}
+#asbab-study .tajweed-text .idghm_shfw{color:#58B800}
+#asbab-study .tajweed-text .iqlb{color:#26BFFD}
+#asbab-study .tajweed-text .idgh_ghn{color:#169777}
+#asbab-study .tajweed-text .idgh_w_ghn{color:#169200}
+#asbab-study .tajweed-text .idgh_mus{color:#A1A1A1}
+#asbab-study .tajweed-text .ghn{color:#FF7E1E}
 #asbab-study .english{font:16px/1.8 Arial,sans-serif;direction:ltr;text-align:left;margin-top:7px;color:#3e5148}
 #asbab-study .reason{margin-top:12px;padding:13px 15px;background:#f8f6ef;border-right:3px solid var(--gold);border-radius:8px;line-height:2}
 #asbab-study .reason h3{margin:0 0 8px;color:var(--green);font-size:19px}
@@ -119,7 +138,12 @@ button{cursor:pointer;background:var(--green);color:white;border-color:var(--gre
 <section class="panel">
 <div class="toolbar"><label for="asbab-language">Language / اللغة</label><select id="asbab-language"><option value="both">العربية + English</option><option value="ar">العربية</option><option value="en">English</option></select></div>
 </section>
-<section class="panel"><h2>الآيات 1–286 | Verses 1–286</h2><div id="asbab-verses"><p>جارٍ تحميل الآيات… Loading verses…</p></div></section>
+<section class="panel"><h2>الآيات 1–286 | Verses 1–286</h2>
+<div class="tajweed-legend" aria-label="Tajweed colour key">
+<span><i style="background:#888"></i>همزة وصل / حرف ساكن — Silent</span><span><i style="background:#537FFF"></i>مد طبيعي — Normal madd</span><span><i style="background:#4050FF"></i>مد جائز — Permissible madd</span><span><i style="background:#2144C1"></i>مد واجب — Obligatory madd</span><span><i style="background:#000EBC"></i>مد لازم — Necessary madd</span><span><i style="background:#DD0008"></i>قلقلة — Qalqalah</span><span><i style="background:#9400A8"></i>إخفاء — Ikhfa</span><span><i style="background:#D500B7"></i>إخفاء شفوي — Ikhfa shafawi</span><span><i style="background:#26BFFD"></i>إقلاب — Iqlab</span><span><i style="background:#169777"></i>إدغام بغنة — Idgham with ghunnah</span><span><i style="background:#169200"></i>إدغام بلا غنة — Idgham without ghunnah</span><span><i style="background:#58B800"></i>إدغام شفوي — Idgham shafawi</span><span><i style="background:#FF7E1E"></i>غنة — Ghunnah</span>
+</div>
+<p class="tajweed-note" id="tajweed-note" aria-live="polite">يتم تحميل علامات التجويد الملوّنة لجميع الآيات… Loading Tajweed annotations for all verses…</p>
+<div id="asbab-verses"><p>جارٍ تحميل الآيات… Loading verses…</p></div></section>
 <section class="panel"><h2>المراجع الأساسية | Principal Classical References</h2>
 <ul><li>الواحدي، <i>أسباب النزول</i>، عند تفسير الآيات 6 و14.</li><li>الطبري، <i>جامع البيان عن تأويل آي القرآن</i>، تفسير سورة البقرة.</li><li>ابن كثير، <i>تفسير القرآن العظيم</i>، تفسير سورة البقرة.</li><li>السيوطي، <i>لباب النقول في أسباب النزول</i>، مع مقابلة الروايات بأصولها وأسانيدها.</li></ul>
 <p class="source">ملاحظة توثيقية: ينبغي مراجعة أرقام الصفحات بحسب الطبعة المعتمدة؛ لذلك أُحيل هنا إلى السورة والآية بدلاً من اختلاق أرقام صفحات موحّدة.</p>
@@ -134,11 +158,41 @@ const reports={
 const fallbackArabic=[
 'الٓمٓ','ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ','الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ','وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ','أُولَٰئِكَ عَلَىٰ هُدًى مِنْ رَبِّهِمْ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ','إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ أَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُونَ','خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ','وَمِنَ النَّاسِ مَنْ يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ وَمَا هُمْ بِمُؤْمِنِينَ','يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ وَمَا يَشْعُرُونَ','فِي قُلُوبِهِمْ مَرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ','وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ','أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِنْ لَا يَشْعُرُونَ','وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِنْ لَا يَعْلَمُونَ','وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ','اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ','أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَىٰ فَمَا رَبِحَتْ تِجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ','مَثَلُهُمْ كَمَثَلِ الَّذِي اسْتَوْقَدَ نَارًا فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ ذَهَبَ اللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِي ظُلُمَاتٍ لَا يُبْصِرُونَ','صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ','أَوْ كَصَيِّبٍ مِنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ مِنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ','يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ كُلَّمَا أَضَاءَ لَهُمْ مَشَوْا فِيهِ وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا وَلَوْ شَاءَ اللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ'];
 const englishFallback=['Alif, Lam, Meem.','This is the Book about which there is no doubt, a guidance for those conscious of Allah.','Who believe in the unseen, establish prayer, and spend out of what We have provided for them.','And who believe in what has been revealed to you, and what was revealed before you, and of the Hereafter they are certain.','Those are upon guidance from their Lord, and it is those who are successful.','Indeed, those who disbelieve—it is all the same for them whether you warn them or do not warn them—they will not believe.','Allah has set a seal upon their hearts and upon their hearing, and over their vision is a veil. And for them is a great punishment.','And of the people are some who say, “We believe in Allah and the Last Day,” but they are not believers.','They think to deceive Allah and those who believe, but they deceive not except themselves and perceive it not.','In their hearts is disease, so Allah has increased their disease; and for them is a painful punishment because they used to lie.','And when it is said to them, “Do not cause corruption on the earth,” they say, “We are but reformers.”','Unquestionably, it is they who are the corrupters, but they perceive it not.','And when it is said to them, “Believe as the people have believed,” they say, “Should we believe as the foolish have believed?” Unquestionably, it is they who are the foolish, but they know it not.','And when they meet those who believe, they say, “We believe”; but when they are alone with their devils, they say, “Indeed, we are with you; we were only mockers.”','Allah mocks them and prolongs them in their transgression while they wander blindly.','Those are the ones who have purchased error in exchange for guidance, so their transaction has brought no profit, nor were they guided.','Their example is that of one who kindled a fire, but when it illuminated what was around him, Allah took away their light and left them in darkness, unable to see.','Deaf, dumb and blind—so they will not return.','Or like a rainstorm from the sky within which is darkness, thunder and lightning. They put their fingers in their ears against the thunderclaps in fear of death. And Allah is encompassing of the disbelievers.','The lightning almost snatches away their sight. Every time it lights the way for them, they walk therein; but when darkness comes over them, they stand still. And if Allah had willed, He could have taken away their hearing and their sight. Indeed, Allah is over all things competent.'];
+
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-let verses=fallbackArabic.map((a,i)=>({number:i+1,text:a,translation:englishFallback[i]}));
+const tajweedClasses={h:'ham_wasl',s:'slnt',l:'slnt',n:'madda_normal',p:'madda_permissible',m:'madda_necessary',q:'qlq',o:'madda_pbligatory',c:'ikhf_shfw',f:'ikhf',w:'idghm_shfw',i:'iqlb',a:'idgh_ghn',u:'idgh_w_ghn',d:'idgh_mus',b:'idgh_mus',g:'ghn'};
+let tajweedByAyah=new Map();
+function parseTajweed(text){
+ const token=/\[([a-z])(?::\d+)?\[([\s\S]*?)\]/g;
+ let out='',last=0,match;
+ while((match=token.exec(String(text)))){
+  out+=esc(text.slice(last,match.index));
+  const cls=tajweedClasses[match[1]];
+  out+=cls?'<span class="'+cls+'">'+esc(match[2])+'</span>':esc(match[0]);
+  last=token.lastIndex;
+ }
+ return out+esc(String(text).slice(last));
+}
+async function loadTajweed(){
+ const note=document.getElementById('tajweed-note');
+ try{
+  const response=await fetch('https://api.alquran.cloud/v1/surah/2/quran-tajweed');
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const json=await response.json(),items=json&&json.data&&json.data.ayahs;
+  if(!Array.isArray(items)||items.length!==286)throw Error('Tajweed edition did not return all 286 ayahs');
+  const next=new Map();
+  items.forEach((item,index)=>{const n=Number(item.numberInSurah);if(n!==index+1||typeof item.text!=='string'||!item.text)throw Error('Incomplete Tajweed data');next.set(n,item.text)});
+  tajweedByAyah=next;
+  note.textContent='تم تحميل علامات التجويد الملوّنة لجميع الآيات الـ286. Tajweed colour rules loaded for all 286 verses.';
+ }catch(error){
+  tajweedByAyah.clear();
+  note.textContent='تعذر تحميل بيانات التجويد الملوّنة الآن؛ يُعرض النص القرآني العثماني دون تلوين بدلاً من تخمين الأحكام. Tajweed annotations are temporarily unavailable; the verified Uthmani text is shown without guessed colours.';
+ }
+ render();
+}let verses=fallbackArabic.map((a,i)=>({number:i+1,text:a,translation:englishFallback[i]}));
 async function load(){try{const [a,e]=await Promise.all([fetch('https://api.alquran.cloud/v1/surah/2/quran-uthmani'),fetch('https://api.alquran.cloud/v1/surah/2/en.sahih')]);if(a.ok&&e.ok){const aj=await a.json(),ej=await e.json();verses=aj.data.ayahs.slice(0,286).map((v,i)=>({number:v.numberInSurah,text:v.text,translation:ej.data.ayahs[i].text}))}}catch(err){}render()}
-function render(){const lang=document.getElementById('asbab-language').value;document.getElementById('asbab-verses').innerHTML=verses.map(v=>{const r=reports[v.number];return '<article class="ayah"><div><span class="num">'+v.number+'</span></div><div class="arabic">'+esc(v.text)+'</div>'+(lang!=='ar'?'<div class="english">'+esc(v.translation)+'</div>':'')+(r?'<div class="reason"><h3>سبب النزول | Occasion of Revelation</h3>'+(lang!=='en'?'<div>'+esc(r.ar)+'</div>':'')+(lang!=='ar'?'<div class="en">'+esc(r.en)+'</div>':'')+'<div class="assessment">'+(lang!=='en'?'<b>التقييم العلمي:</b> '+esc(r.assessment):'')+'</div><div class="assessment" dir="ltr">'+(lang!=='ar'?'<b>Academic assessment:</b> '+esc(r.assessmentEn):'')+'</div><div class="source"><b>المصادر | Sources:</b> '+esc(r.source)+'</div></div>':'')+'</article>'}).join('')}
-document.getElementById('asbab-language').addEventListener('change',e=>{document.body.classList.toggle('english',e.target.value==='en');render()});load();
+function render(){const lang=document.getElementById('asbab-language').value;document.getElementById('asbab-verses').innerHTML=verses.map(v=>{const r=reports[v.number];const marked=tajweedByAyah.get(v.number);const arabic=marked?'<div class="arabic tajweed-text" dir="rtl">'+parseTajweed(marked)+'</div>':'<div class="arabic" dir="rtl">'+esc(v.text)+'</div>';return '<article class="ayah"><div><span class="num">'+v.number+'</span></div>'+arabic+(lang!=='ar'?'<div class="english">'+esc(v.translation)+'</div>':'')+(r?'<div class="reason"><h3>سبب النزول | Occasion of Revelation</h3>'+(lang!=='en'?'<div>'+esc(r.ar)+'</div>':'')+(lang!=='ar'?'<div class="en">'+esc(r.en)+'</div>':'')+'<div class="assessment">'+(lang!=='en'?'<b>التقييم العلمي:</b> '+esc(r.assessment):'')+'</div><div class="assessment" dir="ltr">'+(lang!=='ar'?'<b>Academic assessment:</b> '+esc(r.assessmentEn):'')+'</div><div class="source"><b>المصادر | Sources:</b> '+esc(r.source)+'</div></div>':'')+'</article>'}).join('')}
+document.getElementById('asbab-language').addEventListener('change',e=>{document.body.classList.toggle('english',e.target.value==='en');render()});load();loadTajweed();
 
 </script>
 </main>
